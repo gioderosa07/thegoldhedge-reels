@@ -4,11 +4,7 @@
  "beats": [
   {
    "say": "Gold pays you nothing. That's the problem.",
-   "scene": "nothing",
-   "kicker": "gold pays you",
-   "words": [
-    "NOTHING"
-   ]
+   "scene": "h_nothing"
   },
   {
    "say": "When *cash* pays more, *holding gold* costs you more.",
@@ -17,19 +13,22 @@
    "a_label": "what cash pays",
    "b_label": "what gold pays",
    "a": 0.9,
-   "b": 0.04
+   "b": 0.04,
+   "enter": "wipe"
   },
   {
    "say": "That's why gold often *slips* when *rates rise.*",
    "scene": "ratesgold",
    "kicker": "when rates rise",
-   "shape": "down"
+   "shape": "down",
+   "enter": "wipe"
   },
   {
    "say": "And the *Fed* is now at *four to four and a quarter.*",
    "scene": "number",
    "kicker": "the Fed today",
-   "value": "4.00–4.25%"
+   "value": "4.00–4.25%",
+   "enter": "push"
   },
   {
    "say": "But it's not automatic. Gold also trades *fear* and *inflation.*",
@@ -40,13 +39,13 @@
     "fear",
     "inflation"
    ],
-   "key": 1
+   "key": 1,
+   "enter": "wipe"
   },
   {
    "say": "*Watch* real rates, not just the headline.",
-   "scene": "cta",
-   "word": "WATCH",
-   "bubble": "real rates"
+   "scene": "f_real",
+   "enter": "wipe"
   }
  ],
  "ig_caption": "gold pays you nothing. no coupon, no dividend.\n\nso when cash pays more, holding gold costs you more. that's a big part of why it often slips when rates go up, and the fed is now at 4 to 4.25%.\n\nit's not automatic though. gold also trades fear and inflation, which is why i look at real rates more than the headline rate.\n\ndo you track real rates or just the fed rate?\n\nnfa, just how i read it.\n\n#gold #goldprice #macro #centralbanks #investing",
@@ -54,5 +53,8 @@
   "Fed funds target range 4.00-4.25% since Dec 9/10, 2026: Federal Reserve via kalshi.com market notes"
  ],
  "script": "Gold pays you nothing. That's the problem. When cash pays more, holding gold costs you more. That's why gold often slips when rates rise. And the Fed is now at four to four and a quarter. But it's not automatic. Gold also trades fear and inflation. Watch real rates, not just the headline.",
- "module": "mods/w51.py"
+ "module": [
+  "mods/w51.py",
+  "mods/hooks.py"
+ ]
 }

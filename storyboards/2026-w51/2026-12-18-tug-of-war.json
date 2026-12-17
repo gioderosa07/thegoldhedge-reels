@@ -1,33 +1,39 @@
 {
  "id": "2026-12-18-tug-of-war",
  "publish": "2026-12-18T20:00:00+01:00",
- "module": "mods/tug.py",
+ "module": [
+  "mods/tug.py",
+  "mods/hooks.py"
+ ],
  "beats": [
   {
    "say": "Europe just raised its inflation forecast.",
-   "scene": "fhook"
+   "scene": "h_tug"
   },
   {
    "say": "The *ECB* now sees *three point one percent* next year.",
-   "scene": "bars_now"
+   "scene": "bars_now",
+   "enter": "wipe"
   },
   {
    "say": "In *September* it said *two point five.*",
-   "scene": "bars_sep"
+   "scene": "bars_sep",
+   "enter": "push"
   },
   {
    "say": "So *yesterday* it hiked again, to *two point seven five.*",
-   "scene": "ladder"
+   "scene": "ladder",
+   "enter": "wipe"
   },
   {
    "say": "For gold, that's a *tug of war.* Higher rates pull it *down.* Sticky inflation pulls it *up.*",
-   "scene": "tug"
+   "scene": "tug",
+   "enter": "push"
   },
   {
    "say": "*Watch* which side wins in *January.*",
-   "scene": "cta",
-   "word": "WATCH",
-   "bubble": "which side wins"
+   "scene": "f_gauge",
+   "enter": "wipe"
   }
  ],
  "ig_caption": "the ecb just raised its inflation forecast. its staff now see 3.1% for 2027, up from 2.5% in september.\n\nthat's why it hiked again yesterday, to 2.75%, the third hike this year.\n\nfor gold it's a tug of war: higher rates pull it down, sticky inflation pulls it up. i'm watching which side wins in january.\n\nwhich one do you think wins?\n\nnfa, just how i read it.\n\n#gold #goldprice #macro #ecb #inflation",

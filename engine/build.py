@@ -328,10 +328,12 @@ def cap_layout(t0, t1, txt):
 def load_scenes(sb, sbp=None):
     """library scenes + this reel's hand-made scenes (storyboard "module": path relative to the storyboard)"""
     sc = dict(SCENES)
-    if sb.get('module'):
+    mods = sb.get('module') or []
+    if isinstance(mods, str): mods = [mods]
+    for mod in mods:
         import importlib.util
-        path = sb['module'] if os.path.isabs(sb['module']) else os.path.join(os.path.dirname(os.path.abspath(sbp or '.')), sb['module'])
-        spec = importlib.util.spec_from_file_location('reelmod_' + re.sub(r'\W', '_', sb['id']), path); m = importlib.util.module_from_spec(spec); spec.loader.exec_module(m)
+        path = mod if os.path.isabs(mod) else os.path.join(os.path.dirname(os.path.abspath(sbp or '.')), mod)
+        spec = importlib.util.spec_from_file_location('reelmod_' + re.sub(r'\W', '_', sb['id'] + mod), path); m = importlib.util.module_from_spec(spec); spec.loader.exec_module(m)
         for k in dir(m):
             if k.startswith('sc_') and hasattr(m, 'cue_' + k[3:]): sc[k[3:]] = (getattr(m, k), getattr(m, 'cue_' + k[3:]))
     return sc
