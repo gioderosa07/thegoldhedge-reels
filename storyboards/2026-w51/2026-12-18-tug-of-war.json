@@ -1,0 +1,39 @@
+{
+ "id": "2026-12-18-tug-of-war",
+ "publish": "2026-12-18T20:00:00+01:00",
+ "module": "mods/tug.py",
+ "beats": [
+  {
+   "say": "Europe just raised its inflation forecast.",
+   "scene": "fhook"
+  },
+  {
+   "say": "The *ECB* now sees *three point one percent* next year.",
+   "scene": "bars_now"
+  },
+  {
+   "say": "In *September* it said *two point five.*",
+   "scene": "bars_sep"
+  },
+  {
+   "say": "So *yesterday* it hiked again, to *two point seven five.*",
+   "scene": "ladder"
+  },
+  {
+   "say": "For gold, that's a *tug of war.* Higher rates pull it *down.* Sticky inflation pulls it *up.*",
+   "scene": "tug"
+  },
+  {
+   "say": "*Watch* which side wins in *January.*",
+   "scene": "cta",
+   "word": "WATCH",
+   "bubble": "which side wins"
+  }
+ ],
+ "ig_caption": "the ecb just raised its inflation forecast. its staff now see 3.1% for 2027, up from 2.5% in september.\n\nthat's why it hiked again yesterday, to 2.75%, the third hike this year.\n\nfor gold it's a tug of war: higher rates pull it down, sticky inflation pulls it up. i'm watching which side wins in january.\n\nwhich one do you think wins?\n\nnfa, just how i read it.\n\n#gold #goldprice #macro #ecb #inflation",
+ "sources": [
+  "ECB staff see 2027 inflation at 3.1%, up from 2.5% in September; deposit rate 2.50% to 2.75% on Dec 17: stockanalysis.com",
+  "Third hike of the year: Korea Times, Dec 17, 2026"
+ ],
+ "script": "Europe just raised its inflation forecast. The ECB now sees three point one percent next year. In September it said two point five. So yesterday it hiked again, to two point seven five. For gold, that's a tug of war. Higher rates pull it down. Sticky inflation pulls it up. Watch which side wins in January."
+}
