@@ -24,26 +24,28 @@ def eye(pg, cx, cy, w, p_draw, lid, look, sd, ink='k'):
             pg.d['k'].polygon([(x * S, y * S) for x, y in poly], fill=255)
             pg.d['g'].polygon([(x * S, y * S) for x, y in poly], fill=0)
 
-FLAT = bridge([(170, 1270), (300, 1266), (420, 1272), (540, 1268), (660, 1271), (780, 1267), (910, 1270)], seed=511, vol=1.4, per=11)
 def sc_bhook(pg, u, D, b, sd):
-    slam(pg, u, 0., lambda p: p.hand('k', 540, 400, 'the ECB just hiked.', 'serif-i', 84, 600, rot=-1.6, seed=sd, jit=.8), 540, 400, .14, 1.16)
-    slam(pg, u, .35, lambda p: p.hand('k', 870, 482, '+0.25', 'serif', 60, 700, rot=-8, seed=sd + 9, jit=.6), 870, 482, .14, 1.3)
-    t1 = seg(b, 1)[0] if len(b.get('_segs', [])) > 1 else .9
-    s1 = fit('GOLD BARELY', 'serif', 700, 680, 150); s2 = fit('BLINKED', 'serif', 700, 600, 200)
-    slam(pg, u, t1, lambda p: p.text('k', 540, 580 + s1 * .31, 'GOLD BARELY', Fn('serif', s1, 700), 'ms'), 540, 580, .16, 1.22)
-    slam(pg, u, t1 + .35, lambda p: slab_word(p, 540, 770, 'BLINKED', s2, 1, 1, sd + 1, -6), 540, 770, .17, 1.2)
-    te = t1 + .55
-    if u > te:
-        tb = te + .75; lid = .55 * math.sin(math.pi * clamp((u - tb) / .32)) if u > tb else 0.
-        look = .6 * math.sin(clamp((u - te - .4) / .9) * math.pi * 2) if u > te + .4 else 0.
-        eye(pg, 540, 1060, 300, pn(u, te, te + .45), lid, look, sd + 2)
-    pg.stroke(FLAT, 8, 'k', pn(u, t1 + .6, t1 + 1.4, ease), sd + 3)
-    if u > t1 + .6: dot(pg, *FLAT[min(len(FLAT) - 1, int(pn(u, t1 + .6, t1 + 1.4, ease) * (len(FLAT) - 1)))], 11, 1.)
+    """frame 0 is already full: THE ECB / HIKED stamped, then a big eye that watches you and blinks exactly on 'blinked'"""
+    slam(pg, u, 0., lambda p: p.text('k', 540, 360 + 120 * .31, 'THE ECB', Fn('serif', 120, 700), 'ms'), 540, 360, .12, 1.3)
+    sH = fit('HIKED', 'serif', 700, 560, 230)
+    slam(pg, u, .16, lambda p: slab_word(p, 540, 560, 'HIKED', sH, 1, 1, sd + 1, -6, pad=50), 540, 560, .16, 1.28)
+    slam(pg, u, .42, lambda p: p.hand('k', 860, 455, '+0.25%', 'serif', 58, 700, rot=-9, seed=sd + 9, jit=.6), 860, 455, .12, 1.4)
+    t1 = seg(b, 1)[0] if len(b.get('_segs', [])) > 1 else 2.
+    tb = t1 + .95                                               # the blink lands on the word 'blinked'
+    lid = .62 * math.sin(math.pi * clamp((u - tb) / .3)) if u > tb else 0.
+    if u > .3:
+        look = 0.
+        if u > .9: look = -.9 * pn(u, .9, 1.1, eout)
+        if u > 1.3: look = lerp(-.9, .9, pn(u, 1.3, 1.55, eout))
+        if u > 1.85: look = lerp(.9, 0., pn(u, 1.85, 2.05, eout))
+        eye(pg, 540, 930, 470, pn(u, .3, .75), lid, look, sd + 2)
+    pg.hand('k', 540, 1200, 'gold barely blinked', 'serif-i', 84, 600, rot=-1.6, seed=sd + 3, jit=.8, a=pn(u, t1, t1 + .25))
+    if u > tb: pg.under(330, 750, 1250, pn(u, tb, tb + .35), 9, 'g', sd + 4)
 def cue_bhook(D, b, sd):
-    t1 = seg(b, 1)[0] if len(b.get('_segs', [])) > 1 else .9; te = t1 + .55
-    return [(0., X.stamp(.55, 60)), (0., X.tap(1350, .14, sd)), (.35, X.tap(1800, .09, sd + 1)), (t1, X.stamp(.8, 54)), (t1, X.thud(72, .32, .4)),
-            (t1 + .34, X.hlswipe(.14, .1, sd)), (t1 + .35, X.stamp(.95, 58)), (t1 + .35, X.thud(58, .5, .5)), (te, X.scratch(.45, 1900, 6500, .06, 0, sd)),
-            (te + .75, X.pop(520, .14)), (te + .95, X.pop(640, .1)), (t1 + .6, X.scratch(.8, 2400, 7000, .03, 0, sd + 3))]
+    t1 = seg(b, 1)[0] if len(b.get('_segs', [])) > 1 else 2.; tb = t1 + .95
+    return [(0., X.stamp(.95, 50)), (0., X.thud(48, .6, .55)), (0., X.tap(1350, .14, sd)), (.16, X.hlswipe(.14, .12, sd)), (.17, X.stamp(.9, 58)), (.17, X.thud(62, .45, .45)),
+            (.42, X.tap(1900, .1, sd + 1)), (.3, X.scratch(.45, 1900, 6500, .06, 0, sd)), (.9, X.tap(900, .05, sd + 2)), (1.3, X.tap(1000, .05, sd + 3)),
+            (t1, X.tap(1250, .08, sd + 4)), (tb, X.pop(480, .2)), (tb + .14, X.pop(620, .12)), (tb, X.scratch(.35, 1900, 6500, .06, 0, sd + 5))]
 
 # ---------- two hike days, stacked: a decision line, the price line led by a gold dot, a rolling number
 PX0, PX1, XDEC = 170, 910, 520
