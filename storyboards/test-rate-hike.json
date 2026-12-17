@@ -1,0 +1,13 @@
+{"id": "test-rate-hike",
+ "beats": [
+  {"say": "Everyone expected this rate hike.", "scene": "hook", "kicker": "everyone expected this", "words": ["RATE", "HIKE"]},
+  {"say": "Gold still dropped *almost two percent.*", "scene": "chart", "kicker": "gold still dropped", "shape": "rise_fall", "label_small": "almost", "label": "−2%"},
+  {"say": "On *December ninth* the *Fed* raised rates by a *quarter point,*", "scene": "number", "kicker": "December 9, the Fed", "value": "+0.25%"},
+  {"say": "just as *forecast.*", "scene": "verdict", "kicker": "just as", "word": "FORECAST", "mark": "check"},
+  {"say": "But its own *projections,* the *dot plot,* pointed to *more hikes* in *twenty twenty-seven,*", "scene": "steps", "kicker": "more hikes", "label": "2027"},
+  {"say": "*higher for longer* than markets had *priced in.*", "scene": "statement", "lines": ["higher for", "LONGER", "than priced in"], "key": 1},
+  {"say": "Gold doesn't react to *what the Fed does.*", "scene": "verdict", "kicker": "what the Fed does", "word": "GOLD", "mark": "cross"},
+  {"say": "It reacts to the *gap* between what the *Fed does* and what *everyone expected.*", "scene": "versus", "title": "GAP", "a_label": "what the Fed does", "b_label": "what everyone expected", "a": 1.0, "b": 0.55},
+  {"say": "*Tomorrow* the *ECB* is expected to hike a *quarter point* too.", "scene": "stack", "kicker": "tomorrow", "items": ["ECB decision", "+0.25% expected", "watch the guidance"], "key": 2},
+  {"say": "*Watch* what it says about *next year.*", "scene": "cta", "word": "WATCH", "bubble": "next year"}
+ ]}
