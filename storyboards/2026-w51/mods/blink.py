@@ -42,15 +42,16 @@ def cue_sept(D, b, sd): return [(.35, X.scratch(.8, 1700, 6000, .07, 0, sd)), (1
 # the balance: the Fed side sits heavier than the ECB side
 def sc_balance(pg, u, D, b, sd):
     kicker(pg, u, 'gold is priced in dollars', 400, 0., sd)
-    a = math.radians(-9) * pn(u, .6, 1.3, lambda x: 1 - (1 - clamp(x)) ** 3 * math.cos(clamp(x) * 9) if x < 1 else 1)
-    cx, cy, L = 540, 900, 320
+    a = math.radians(9) * pn(u, .6, 1.3, lambda x: 1 - (1 - clamp(x)) ** 3 * math.cos(clamp(x) * 9) if x < 1 else 1)
+    cx, cy, L = 540, 720, 300
     lx, ly = cx - L * math.cos(a), cy - L * math.sin(a); rx, ry = cx + L * math.cos(a), cy + L * math.sin(a)
-    pg.stroke([(cx, cy), (cx, 1180)], 10, 'k', 1., sd + 1, wa=.5)
-    pg.stroke([(cx - 110, 1180), (cx + 110, 1182)], 10, 'k', 1., sd + 2, wa=.5)
+    pg.stroke([(cx, cy), (cx, 1190)], 10, 'k', 1., sd + 1, wa=.5)
+    pg.stroke([(cx - 120, 1190), (cx + 120, 1192)], 10, 'k', 1., sd + 2, wa=.5)
     pg.stroke([(lx, ly), (rx, ry)], 12, 'k', 1., sd + 3, wa=.6)
+    dot(pg, cx, cy, 14, 1.)
     for x, y, txt, big in ((lx, ly, 'ECB', False), (rx, ry, 'Fed', True)):
-        pg.stroke([(x, y), (x - 70, y + 110)], 5, 'k', 1., sd + 4, wa=.3); pg.stroke([(x, y), (x + 70, y + 110)], 5, 'k', 1., sd + 5, wa=.3)
-        pg.stroke([(x - 90, y + 112), (x + 90, y + 114)], 9, 'k', 1., sd + 6, wa=.4)
-        if big: slab_word(pg, x, y + 60, txt, 96, 1, 1, sd + 7, -3, pad=18)
-        else: pg.hand('k', x, y + 70, txt, 'serif', 76, 700, rot=-1, seed=sd + 8, jit=.6)
+        pg.stroke([(x, y), (x - 80, y + 150)], 5, 'k', 1., sd + 4, wa=.3); pg.stroke([(x, y), (x + 80, y + 150)], 5, 'k', 1., sd + 5, wa=.3)
+        pg.stroke(bezier((x - 105, y + 150), (x, y + 215), (x + 105, y + 150), 20) + [(x - 105, y + 150)], 8, 'k', 1., sd + 6, wa=.4, tin=.01, tout=.01)
+        if big: slab_word(pg, x, y + 280, txt, 96, pn(u, 1.0, 1.3, eout), pn(u, 1.08, 1.3), sd + 7, -3, pad=22)
+        else: pg.hand('k', x, y + 280, txt, 'serif', 84, 700, rot=-1, seed=sd + 8, jit=.6, a=pn(u, .3, .55))
 def cue_balance(D, b, sd): return [(0., X.tap(1400, .08, sd)), (.6, X.thud(66, .5, .45)), (.65, X.scratch(.25, 1500, 5000, .07, 0, sd)), (1.05, X.tap(1600, .08, sd + 1))]

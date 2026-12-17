@@ -233,7 +233,21 @@ def speech_segments(wav):
     if dur > t + .05: segs.append((t, dur))
     return segs, dur
 
+def n_sentences(say): return max(1, len(re.findall(r'[.!?](?=\s|$)', clean(say))))
+
 def align(beats, segs):
+    """beat boundaries on sentence ends: the S-1 longest pauses are the sentence ends (S = sentences in the script).
+    Falls back to the text-proportion method when the voice has too few pauses."""
+    S_ = sum(n_sentences(b['say']) for b in beats); gaps = [(segs[i][1], segs[i + 1][0]) for i in range(len(segs) - 1)]
+    if S_ > 1 and len(gaps) >= S_ - 1:
+        ends = sorted(sorted(gaps, key=lambda g: g[0] - g[1])[:S_ - 1])
+        out = []; cum = 0
+        for b in beats[:-1]:
+            cum += n_sentences(b['say']); out.append(('g', ends[cum - 1]))
+        if all(out[i][1][0] < out[i + 1][1][0] for i in range(len(out) - 1)): return out
+    return align_prop(beats, segs)
+
+def align_prop(beats, segs):
     """choose, for each beat boundary, the silent gap closest to where the text proportion says it should be"""
     chars = [len(clean(b['say'])) for b in beats]; tot = sum(chars); sp = sum(e - s for s, e in segs)
     def t_at(frac):                                       # time at which this fraction of the speech has been spoken
