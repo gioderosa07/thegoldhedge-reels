@@ -1,0 +1,51 @@
+{
+ "id": "2026-12-21-strong-dollar",
+ "publish": "2026-12-21T20:00:00+01:00",
+ "beats": [
+  {
+   "say": "This month the dollar hit a twenty-month high.",
+   "scene": "hook",
+   "kicker": "this month the dollar hit a",
+   "words": [
+    "20-MONTH",
+    "HIGH"
+   ]
+  },
+  {
+   "say": "Gold is priced in *dollars.*",
+   "scene": "statement",
+   "lines": [
+    "gold is priced in",
+    "DOLLARS"
+   ],
+   "key": 1
+  },
+  {
+   "say": "So for buyers in *euros* or *yen,* the same ounce gets *more expensive.*",
+   "scene": "stack",
+   "kicker": "for buyers in euros or yen",
+   "items": [
+    "same ounce",
+    "higher price"
+   ],
+   "key": 1
+  },
+  {
+   "say": "*Demand* can cool, and gold feels the *pressure.*",
+   "scene": "chart",
+   "kicker": "demand can cool",
+   "shape": "down"
+  },
+  {
+   "say": "*Watch* the *dollar index* next to gold.",
+   "scene": "cta",
+   "word": "WATCH",
+   "bubble": "the dollar index"
+  }
+ ],
+ "ig_caption": "this month the dollar index hit a 20-month high.\n\ngold is priced in dollars, so when the dollar gets stronger the same ounce costs more for anyone paying in euros or yen. demand can cool and gold feels it.\n\ni keep the dollar index open next to gold for exactly this reason.\n\ndo you watch the dollar when you look at gold?\n\nnfa, just how i read it.\n\n#gold #goldprice #macro #centralbanks #investing",
+ "sources": [
+  "Dollar index at over 20-month highs on Dec 14, 2026 (quote from Peter Grant): Khaleej Times"
+ ],
+ "script": "This month the dollar hit a twenty-month high. Gold is priced in dollars. So for buyers in euros or yen, the same ounce gets more expensive. Demand can cool, and gold feels the pressure. Watch the dollar index next to gold."
+}

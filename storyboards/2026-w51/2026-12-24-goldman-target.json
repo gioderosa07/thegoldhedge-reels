@@ -1,0 +1,57 @@
+{
+ "id": "2026-12-24-goldman-target",
+ "publish": "2026-12-24T20:00:00+01:00",
+ "beats": [
+  {
+   "say": "Goldman still sees gold at forty-six fifty.",
+   "scene": "hook",
+   "kicker": "Goldman still sees",
+   "words": [
+    "$4,650"
+   ]
+  },
+  {
+   "say": "That's their *end of twenty twenty-seven* target, cut from *forty-eight hundred.*",
+   "scene": "steps",
+   "kicker": "cut from $4,800",
+   "label": "$4,650",
+   "direction": "down"
+  },
+  {
+   "say": "In *mid-December* gold traded near *thirty-seven hundred.*",
+   "scene": "number",
+   "kicker": "mid-December",
+   "value": "~$3,700"
+  },
+  {
+   "say": "That's a gap of about *twenty-five percent.*",
+   "scene": "versus",
+   "title": "+25%",
+   "a_label": "Goldman, end of 2027",
+   "b_label": "gold, mid-December",
+   "a": 1.0,
+   "b": 0.8
+  },
+  {
+   "say": "They cut it on *more Fed hikes* and weaker *investor demand.*",
+   "scene": "stack",
+   "kicker": "why they cut it",
+   "items": [
+    "more Fed hikes",
+    "weaker investor demand"
+   ]
+  },
+  {
+   "say": "Forecasts change. *Watch* what changes them.",
+   "scene": "cta",
+   "word": "WATCH",
+   "bubble": "what changes them"
+  }
+ ],
+ "ig_caption": "goldman still sees gold at $4,650 by the end of 2027, cut from $4,800.\n\nin mid-december gold was trading near $3,700, so that's still a gap of about 25%.\n\nthey lowered it on more fed hikes and weaker investor demand. i care less about the number and more about what makes them change it.\n\ndo you take bank forecasts seriously?\n\nnfa, just how i read it.\n\n#gold #goldprice #macro #centralbanks #investing",
+ "sources": [
+  "Goldman Sachs year-end 2027 gold forecast cut to $4,650 from $4,800, citing Fed tightening and weaker private investor demand: Beinsure",
+  "Gold holding around $3,700 mid-December: Kitco News, Dec 11, 2026"
+ ],
+ "script": "Goldman still sees gold at forty-six fifty. That's their end of twenty twenty-seven target, cut from forty-eight hundred. In mid-December gold traded near thirty-seven hundred. That's a gap of about twenty-five percent. They cut it on more Fed hikes and weaker investor demand. Forecasts change. Watch what changes them."
+}

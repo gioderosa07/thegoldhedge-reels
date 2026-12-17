@@ -1,0 +1,58 @@
+{
+ "id": "2026-12-22-pce-tomorrow",
+ "publish": "2026-12-22T20:00:00+01:00",
+ "beats": [
+  {
+   "say": "Tomorrow, the Fed's favorite inflation number.",
+   "scene": "hook",
+   "kicker": "tomorrow, the Fed's favorite",
+   "words": [
+    "INFLATION",
+    "NUMBER"
+   ]
+  },
+  {
+   "say": "*PCE* comes out at *eight thirty* New York time.",
+   "scene": "number",
+   "kicker": "Dec 23, PCE",
+   "value": "8:30 ET"
+  },
+  {
+   "say": "The last *CPI* showed prices up *three point seven percent.*",
+   "scene": "number",
+   "kicker": "November CPI",
+   "value": "3.7%",
+   "sub": "year over year"
+  },
+  {
+   "say": "The Fed's target is *two.*",
+   "scene": "versus",
+   "title": "TARGET",
+   "a_label": "inflation now (CPI)",
+   "b_label": "the Fed's target",
+   "a": 1.0,
+   "b": 0.54
+  },
+  {
+   "say": "A *hot* number keeps more hikes priced. A *cool* one gives gold some *relief.*",
+   "scene": "stack",
+   "kicker": "two ways it goes",
+   "items": [
+    "hot: more hikes",
+    "cool: relief for gold"
+   ]
+  },
+  {
+   "say": "*Watch* the *core* number.",
+   "scene": "cta",
+   "word": "WATCH",
+   "bubble": "core PCE"
+  }
+ ],
+ "ig_caption": "tomorrow at 8:30 new york time we get pce, the inflation number the fed targets.\n\nthe last cpi showed prices up 3.7% year over year. the fed's target is 2%.\n\nhow i see it: a hot number keeps more hikes priced in, a cool one gives gold some room. i'll be looking at core first.\n\nare you trading the release or waiting for the dust to settle?\n\nnfa, just how i read it.\n\n#gold #goldprice #macro #centralbanks #investing",
+ "sources": [
+  "PCE (November) and Q3 GDP third estimate on Dec 23, 8:30 a.m. ET: BEA release schedule, financecalendar.com",
+  "CPI +3.7% y/y in November, released Dec 10: BLS via kalshi.com market note"
+ ],
+ "script": "Tomorrow, the Fed's favorite inflation number. PCE comes out at eight thirty New York time. The last CPI showed prices up three point seven percent. The Fed's target is two. A hot number keeps more hikes priced. A cool one gives gold some relief. Watch the core number."
+}

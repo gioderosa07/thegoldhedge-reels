@@ -1,0 +1,58 @@
+{
+ "id": "2026-12-18-two-hikes",
+ "publish": "2026-12-18T20:00:00+01:00",
+ "beats": [
+  {
+   "say": "Two central banks hiked in eight days.",
+   "scene": "hook",
+   "kicker": "in eight days",
+   "words": [
+    "TWO",
+    "HIKES"
+   ]
+  },
+  {
+   "say": "On *December ninth* the *Fed* went to *four to four and a quarter percent.*",
+   "scene": "number",
+   "kicker": "Dec 9, the Fed",
+   "value": "4.00–4.25%"
+  },
+  {
+   "say": "Yesterday the *ECB* followed, to *two point seven five.*",
+   "scene": "number",
+   "kicker": "Dec 17, the ECB",
+   "value": "2.75%"
+  },
+  {
+   "say": "Its *third hike* this year.",
+   "scene": "statement",
+   "lines": [
+    "the ECB's",
+    "THIRD HIKE",
+    "this year"
+   ],
+   "key": 1
+  },
+  {
+   "say": "For gold, that raises the *cost of waiting.* Cash pays more, *gold pays nothing.*",
+   "scene": "versus",
+   "title": "COST",
+   "a_label": "what cash pays",
+   "b_label": "what gold pays",
+   "a": 1.0,
+   "b": 0.05
+  },
+  {
+   "say": "*Watch* who *pauses first.*",
+   "scene": "cta",
+   "word": "WATCH",
+   "bubble": "who pauses first"
+  }
+ ],
+ "ig_caption": "two central banks raised rates in eight days. the fed on december 9, the ecb yesterday, its third hike this year.\n\nwhat i keep coming back to is the cost of waiting. when cash pays more, sitting in gold costs more, because gold pays nothing.\n\nnow i'm watching who pauses first.\n\nwhich one do you think stops first, fed or ecb?\n\nnfa, just how i read it.\n\n#gold #goldprice #macro #centralbanks #investing",
+ "sources": [
+  "Fed hike to 4.00-4.25% on Dec 9: kalshi.com market note citing the Federal Reserve",
+  "ECB deposit rate 2.50% to 2.75%, third hike of the year, Dec 17: stockanalysis.com, Korea Times"
+ ],
+ "script": "Two central banks hiked in eight days. On December ninth the Fed went to four to four and a quarter percent. Yesterday the ECB followed, to two point seven five. Its third hike this year. For gold, that raises the cost of waiting. Cash pays more, gold pays nothing. Watch who pauses first."
+}

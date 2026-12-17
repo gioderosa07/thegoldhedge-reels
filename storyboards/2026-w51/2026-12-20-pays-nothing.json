@@ -1,0 +1,57 @@
+{
+ "id": "2026-12-20-pays-nothing",
+ "publish": "2026-12-20T20:00:00+01:00",
+ "beats": [
+  {
+   "say": "Gold pays you nothing. That's the problem.",
+   "scene": "hook",
+   "kicker": "gold pays you",
+   "words": [
+    "NOTHING"
+   ]
+  },
+  {
+   "say": "When *cash* pays more, *holding gold* costs you more.",
+   "scene": "versus",
+   "title": "COST",
+   "a_label": "what cash pays",
+   "b_label": "what gold pays",
+   "a": 0.9,
+   "b": 0.04
+  },
+  {
+   "say": "That's why gold often *slips* when *rates rise.*",
+   "scene": "chart",
+   "kicker": "when rates rise",
+   "shape": "down"
+  },
+  {
+   "say": "And the *Fed* is now at *four to four and a quarter.*",
+   "scene": "number",
+   "kicker": "the Fed today",
+   "value": "4.00–4.25%"
+  },
+  {
+   "say": "But it's not automatic. Gold also trades *fear* and *inflation.*",
+   "scene": "stack",
+   "kicker": "gold also trades",
+   "items": [
+    "rates",
+    "fear",
+    "inflation"
+   ],
+   "key": 1
+  },
+  {
+   "say": "*Watch* real rates, not just the headline.",
+   "scene": "cta",
+   "word": "WATCH",
+   "bubble": "real rates"
+  }
+ ],
+ "ig_caption": "gold pays you nothing. no coupon, no dividend.\n\nso when cash pays more, holding gold costs you more. that's a big part of why it often slips when rates go up, and the fed is now at 4 to 4.25%.\n\nit's not automatic though. gold also trades fear and inflation, which is why i look at real rates more than the headline rate.\n\ndo you track real rates or just the fed rate?\n\nnfa, just how i read it.\n\n#gold #goldprice #macro #centralbanks #investing",
+ "sources": [
+  "Fed funds target range 4.00-4.25% since Dec 9/10, 2026: Federal Reserve via kalshi.com market notes"
+ ],
+ "script": "Gold pays you nothing. That's the problem. When cash pays more, holding gold costs you more. That's why gold often slips when rates rise. And the Fed is now at four to four and a quarter. But it's not automatic. Gold also trades fear and inflation. Watch real rates, not just the headline."
+}
