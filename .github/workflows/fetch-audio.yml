@@ -1,0 +1,34 @@
+name: fetch-audio
+# A job file jobs/<id>.json with {"id": "...", "audio_url": "..."} is pushed to main.
+# This workflow downloads the voiceover into audio/<id>.mp3 and commits it back,
+# because Claude's workspace cannot reach ElevenLabs' file host directly.
+on:
+  push:
+    branches: [main]
+    paths: ['jobs/*.json']
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: fetch-audio
+  cancel-in-progress: false
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Download every voiceover that is not here yet
+        run: |
+          mkdir -p audio
+          for f in jobs/*.json; do
+            id=$(jq -r .id "$f"); url=$(jq -r .audio_url "$f")
+            case "$id" in (*[!A-Za-z0-9_-]*|'') echo "bad id in $f"; continue;; esac
+            case "$url" in (https://elevenlabsusercontent.com/*) ;; (*) echo "refusing url in $f"; continue;; esac
+            [ -f "audio/$id.mp3" ] && continue
+            curl -fsSL --retry 3 -o "audio/$id.mp3" "$url" && echo "got $id ($(stat -c%s audio/$id.mp3) bytes)"
+          done
+      - name: Commit
+        run: |
+          git config user.name "gold-hedge-bot"; git config user.email "actions@users.noreply.github.com"
+          git add audio
+          git diff --cached --quiet || { git commit -m "audio: fetched voiceovers"; git push; }
