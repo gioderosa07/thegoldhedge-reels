@@ -27,7 +27,7 @@ HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)
 from ink import *
 import sfx as X
 
-LOGO_Y = 190; CAP_Y = 1400; GAP_PAUSE = .28; TAIL = 1.0; LOOP_X = .45; CUT_LEAD = .12
+TR_DUR = .42; LOGO_Y = 190; CAP_Y = 1400; GAP_PAUSE = .28; TAIL = 1.0; LOOP_X = .45; CUT_LEAD = .12
 CAP_FONT = Fn('semi', 56)
 
 # ------------------------------------------------------------------ helpers
@@ -54,6 +54,15 @@ def slam(pg, u, t0, draw, cx, cy, dur=.16, s0=1.2):
     for ink in ('k', 'g'):
         a = np.asarray(tp.m[ink])
         if a.any(): pg.m[ink].paste(255, (0, 0), Image.fromarray(cv2.warpAffine(a, M, (W * S, H * S), flags=cv2.INTER_LINEAR)))
+def roll(pg, u, t0, t1, a, b, fmt, cx, cy, size, seed, slab=True, tilt=-4, pad=40):
+    """a number that counts from a to b on its slab (the slab is sized for the final text)"""
+    if u < t0: return
+    k = pn(u, t0, t1, eout); v = lerp(a, b, k); txt = fmt(v); f = Fn('serif', size, 700); wf = tw(fmt(b), f)
+    if slab: pg.hl(cx - wf / 2 - pad, cx + wf / 2 + pad, cy, int(size * .86), pn(u, t0, t0 + .3, eout), seed=seed, tilt=tilt)
+    pg.text('k', cx, cy + size * .31, txt, f, 'ms', a=pn(u, t0, t0 + .15))
+def cue_roll(t0, t1, sd, n=7):
+    return [(t0 + (t1 - t0) * (1 - (1 - j / n) ** 2), X.tap(1500 + 90 * j, .045, sd + j)) for j in range(n)]
+
 def dot(pg, x, y, r, p):
     r = r * p
     if r > 0: pg.d['g'].ellipse([(x - r) * S, (y - r) * S, (x + r) * S, (y + r) * S], fill=255)
@@ -386,6 +395,32 @@ class Reel:
             if item[0] != 'run': x, y, w = item; ov.text('k', x, y, w, CAP_FONT, 'lm', alpha)
     def compose(self, pg, ov, cam):
         return compose(pg, ov, cam)
+    def overlay(self, img, ov):
+        """the screen-space layer (logo, captions) on top of an already composed page: it never moves"""
+        import ink as K
+        _, grain = K.assets()
+        for ink, off in (('g', K.REG), ('k', (0, 0))):
+            m = cv2.resize(np.asarray(ov.m[ink]), (W, H), interpolation=cv2.INTER_AREA)
+            if off != (0, 0): m = cv2.warpAffine(m, np.float32([[1, 0, off[0]], [0, 1, off[1]]]), (W, H))
+            m = cv2.multiply(m, grain, scale=1 / 255.)
+            tint = cv2.merge([cv2.LUT(m, K._LUT[ink][c]) for c in range(3)]); img = cv2.multiply(img, tint, scale=1 / 255.)
+        return img
+    def transition(self, i, t, bs, ov):
+        """scene i enters with b['enter']: 'wipe' (a gold highlighter sweeps the old page away) or 'push' (the page slides up)"""
+        kind = self.beats[i].get('enter'); q = ease(clamp((t - self.cut[i]) / TR_DUR))
+        ta = self.cut[i] - .01; pa = self.page(i - 1, ta, bs); pb = self.page(i, t, bs)
+        if kind == 'push':
+            ca = list(self.cam(i - 1, ta)); cb = list(self.cam(i, t)); ca[2] -= q * H; cb[2] += (1 - q) * H
+            A = self.compose(pa, None, tuple(ca)); B = self.compose(pb, None, tuple(cb)); yb = int(round((1 - q) * H))
+            img = A.copy(); img[yb:] = B[yb:]
+        else:
+            A = self.compose(pa, None, self.cam(i - 1, ta)); B = self.compose(pb, None, self.cam(i, t))
+            X0 = q * (W + 260) - 130; img = A.copy(); xi = int(max(0, min(W, X0)))
+            img[:, :xi] = B[:, :xi]
+            r = random.Random(i * 31); pts_l = [((X0 - 110 + r.uniform(-6, 6)) * S, y * S) for y in range(240, H + 40, 40)]
+            pts_r = [((X0 + 10 + r.uniform(-6, 6)) * S, y * S) for y in range(H + 40, 200, -40)]
+            if 0 < q < 1: ov.d['g'].polygon(pts_l + pts_r, fill=235)
+        return self.overlay(img, ov)
     def frame(self, n):
         t = n / FPS; bs = 0 if n == 0 else (n // 3) % 9 + 1
         if t >= self.t_loop:
@@ -396,6 +431,7 @@ class Reel:
             imG = self.compose(self.page(i, tg, 3), ov, self.cam(i, tg))
             return cv2.addWeighted(imG, 1 - q, imA, q, 0)
         i = self.scene_at(t); ov = Page(bs); ov.lockup(540, LOGO_Y, 24); self.caption(ov, t)
+        if i > 0 and self.beats[i].get('enter') in ('wipe', 'push') and t < self.cut[i] + TR_DUR: return self.transition(i, t, bs, ov)
         return self.compose(self.page(i, t, bs), ov, self.cam(i, t))
 
     def audio(self, out):
@@ -403,7 +439,10 @@ class Reel:
         for i, b in enumerate(self.beats):
             D = (self.cut[i + 1] if i + 1 < len(self.cut) else self.t_loop) - self.cut[i]
             o += [(self.cut[i] + t, s) for t, s in self.SC[b['scene']][1](D, b, self.seeds[i])]
-            if i: o.append((self.cut[i] - .01, X.flick(.09 + .01 * (i % 5), .14, 600 + 70 * (i * 7 % 9), 3200 + 250 * (i * 5 % 8), i + 20)))
+            ent = b.get('enter')
+            if i and ent == 'wipe': o += [(self.cut[i] - .02, X.hlswipe(.42, .1, i + 40))]
+            elif i and ent == 'push': o += [(self.cut[i] - .02, X.scratch(.38, 500, 3000, .09, 0, i + 60)), (self.cut[i] + .36, X.thud(90, .25, .25))]
+            elif i: o.append((self.cut[i] - .01, X.flick(.09 + .01 * (i % 5), .14, 600 + 70 * (i * 7 % 9), 3200 + 250 * (i * 5 % 8), i + 20)))
         o += [(self.t_loop + .02, X.flick(.16, .12, 600, 4200, 9)), (self.t_loop + .26, X.thud(60, .5, .3))]
         for at, s in o: X.place(fx, at, s)
         t = X.tt(.8); ir = X.lp(X.rng.standard_normal(len(t)), 4500) * np.exp(-t / .16); ir /= np.sum(np.abs(ir)) / 5

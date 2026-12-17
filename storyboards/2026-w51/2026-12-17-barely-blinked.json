@@ -9,7 +9,8 @@
   },
   {
    "say": "After the *June* hike, gold in euros was *little changed.*",
-   "scene": "june"
+   "scene": "june",
+   "enter": "wipe"
   },
   {
    "say": "In *September,* it slipped about *six tenths of a percent.*",
@@ -17,13 +18,15 @@
   },
   {
    "say": "Gold is priced in *dollars,* so the *Fed* tends to matter more.",
-   "scene": "balance"
+   "scene": "balance",
+   "enter": "push"
   },
   {
    "say": "*Watch* Washington, not Frankfurt.",
-   "scene": "cta",
+   "scene": "watchdc",
    "word": "WATCH",
-   "bubble": "Washington"
+   "bubble": "Washington",
+   "enter": "wipe"
   }
  ],
  "ig_caption": "the ecb raised rates again today, its third hike this year.\n\nlooking back at the last ones: after the june hike gold in euros was barely changed, after september it slipped about 0.6% on the day.\n\ngold is priced in dollars, so the fed tends to move it more than frankfurt. that's where i keep my eyes.\n\ndo you watch the ecb at all when you trade gold?\n\nnfa, just how i read it.\n\n#gold #goldprice #ecb #fed #macro",
