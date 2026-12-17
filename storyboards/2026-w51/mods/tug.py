@@ -86,7 +86,7 @@ def sc_tug(pg, u, D, b, sd):
     if u > .6: pg.ingot(cx, cy, 150)
     pg.hand('k', 300, 1090, 'higher rates', 'serif', 64, 700, rot=-1.5, seed=sd + 3, jit=.6, a=pn(u, t1, t1 + .3))
     pg.arrow((200, 1160), (200, 1260), 0., pn(u, t1 + .2, t1 + .5), 8, 'k', sd + 4, head=24)
-    pg.hand('k', 780, 640, 'sticky inflation', 'serif', 64, 700, rot=-1.5, seed=sd + 5, jit=.6, a=pn(u, t2, t2 + .3))
+    pg.hand('k', 715, 640, 'sticky inflation', 'serif', 64, 700, rot=-1.5, seed=sd + 5, jit=.6, a=pn(u, t2, t2 + .3))
     pg.arrow((880, 610), (880, 520), 0., pn(u, t2 + .2, t2 + .5), 8, 'g', sd + 6, head=24) if False else None
 def cue_tug(D, b, sd):
     t1 = seg(b, 1)[0]; t2 = seg(b, 2)[0]
