@@ -4,7 +4,7 @@
  "beats": [
   {
    "say": "Rates are rising. Central banks are still buying gold.",
-   "scene": "hook",
+   "scene": "stillbuy",
    "kicker": "central banks are",
    "words": [
     "STILL",
@@ -13,13 +13,13 @@
   },
   {
    "say": "In the *third quarter* they bought *three hundred twenty-one tonnes.*",
-   "scene": "number",
+   "scene": "321",
    "kicker": "Q3 2026, central banks",
    "value": "321 t"
   },
   {
    "say": "*Well above* their *five-year average.*",
-   "scene": "statement",
+   "scene": "avg",
    "lines": [
     "well above the",
     "5-YEAR",
@@ -55,5 +55,6 @@
  "sources": [
   "Central bank demand 321t in Q3 2026, well above five-year quarterly average; Poland and China lead: World Gold Council, Gold Demand Trends Q3 2026"
  ],
- "script": "Rates are rising. Central banks are still buying gold. In the third quarter they bought three hundred twenty-one tonnes. Well above their five-year average. Poland and China led the reported buying. Gold pays no interest, and they keep buying it anyway. Watch the next World Gold Council data."
+ "script": "Rates are rising. Central banks are still buying gold. In the third quarter they bought three hundred twenty-one tonnes. Well above their five-year average. Poland and China led the reported buying. Gold pays no interest, and they keep buying it anyway. Watch the next World Gold Council data.",
+ "module": "mods/w51.py"
 }

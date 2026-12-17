@@ -22,7 +22,7 @@
   },
   {
    "say": "So for buyers in *euros* or *yen,* the same ounce gets *more expensive.*",
-   "scene": "stack",
+   "scene": "fxtags",
    "kicker": "for buyers in euros or yen",
    "items": [
     "same ounce",
@@ -32,7 +32,7 @@
   },
   {
    "say": "*Demand* can cool, and gold feels the *pressure.*",
-   "scene": "chart",
+   "scene": "usdgold",
    "kicker": "demand can cool",
    "shape": "down"
   },
@@ -47,5 +47,6 @@
  "sources": [
   "Dollar index at over 20-month highs on Dec 14, 2026 (quote from Peter Grant): Khaleej Times"
  ],
- "script": "This month the dollar hit a twenty-month high. Gold is priced in dollars. So for buyers in euros or yen, the same ounce gets more expensive. Demand can cool, and gold feels the pressure. Watch the dollar index next to gold."
+ "script": "This month the dollar hit a twenty-month high. Gold is priced in dollars. So for buyers in euros or yen, the same ounce gets more expensive. Demand can cool, and gold feels the pressure. Watch the dollar index next to gold.",
+ "module": "mods/w51.py"
 }

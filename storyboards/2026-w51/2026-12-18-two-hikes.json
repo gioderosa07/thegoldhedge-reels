@@ -4,7 +4,7 @@
  "beats": [
   {
    "say": "Two central banks hiked in eight days.",
-   "scene": "hook",
+   "scene": "hike8",
    "kicker": "in eight days",
    "words": [
     "TWO",
@@ -13,19 +13,19 @@
   },
   {
    "say": "On *December ninth* the *Fed* went to *four to four and a quarter percent.*",
-   "scene": "number",
+   "scene": "fed",
    "kicker": "Dec 9, the Fed",
    "value": "4.00–4.25%"
   },
   {
    "say": "Yesterday the *ECB* followed, to *two point seven five.*",
-   "scene": "number",
+   "scene": "ecb",
    "kicker": "Dec 17, the ECB",
    "value": "2.75%"
   },
   {
    "say": "Its *third hike* this year.",
-   "scene": "statement",
+   "scene": "third",
    "lines": [
     "the ECB's",
     "THIRD HIKE",
@@ -35,7 +35,7 @@
   },
   {
    "say": "For gold, that raises the *cost of waiting.* Cash pays more, *gold pays nothing.*",
-   "scene": "versus",
+   "scene": "cost",
    "title": "COST",
    "a_label": "what cash pays",
    "b_label": "what gold pays",
@@ -54,5 +54,6 @@
   "Fed hike to 4.00-4.25% on Dec 9: kalshi.com market note citing the Federal Reserve",
   "ECB deposit rate 2.50% to 2.75%, third hike of the year, Dec 17: stockanalysis.com, Korea Times"
  ],
- "script": "Two central banks hiked in eight days. On December ninth the Fed went to four to four and a quarter percent. Yesterday the ECB followed, to two point seven five. Its third hike this year. For gold, that raises the cost of waiting. Cash pays more, gold pays nothing. Watch who pauses first."
+ "script": "Two central banks hiked in eight days. On December ninth the Fed went to four to four and a quarter percent. Yesterday the ECB followed, to two point seven five. Its third hike this year. For gold, that raises the cost of waiting. Cash pays more, gold pays nothing. Watch who pauses first.",
+ "module": "mods/two_hikes.py"
 }

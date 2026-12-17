@@ -28,7 +28,7 @@
   },
   {
    "say": "And US markets *close* on *Christmas Day.*",
-   "scene": "number",
+   "scene": "calweek",
    "kicker": "US markets closed",
    "value": "Dec 25"
   },
@@ -50,5 +50,6 @@
  "sources": [
   "US markets closed on Christmas Day, week of Dec 21-25, 2026: thriveinmarkets.com economic calendar"
  ],
- "script": "Christmas week can fool you. Fewer traders are at their desks. With thin volume, small orders can move price more than usual. And US markets close on Christmas Day. A big move this week isn't always a new trend. Wait for January volume before you trust it."
+ "script": "Christmas week can fool you. Fewer traders are at their desks. With thin volume, small orders can move price more than usual. And US markets close on Christmas Day. A big move this week isn't always a new trend. Wait for January volume before you trust it.",
+ "module": "mods/w51.py"
 }

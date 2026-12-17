@@ -302,11 +302,23 @@ def cap_layout(t0, t1, txt):
     return res
 
 # ------------------------------------------------------------------ the reel
+def load_scenes(sb, sbp=None):
+    """library scenes + this reel's hand-made scenes (storyboard "module": path relative to the storyboard)"""
+    sc = dict(SCENES)
+    if sb.get('module'):
+        import importlib.util
+        path = sb['module'] if os.path.isabs(sb['module']) else os.path.join(os.path.dirname(os.path.abspath(sbp or '.')), sb['module'])
+        spec = importlib.util.spec_from_file_location('reelmod_' + re.sub(r'\W', '_', sb['id']), path); m = importlib.util.module_from_spec(spec); spec.loader.exec_module(m)
+        for k in dir(m):
+            if k.startswith('sc_') and hasattr(m, 'cue_' + k[3:]): sc[k[3:]] = (getattr(m, k), getattr(m, 'cue_' + k[3:]))
+    return sc
+
 class Reel:
-    def __init__(self, sb, voice_mp3, work):
-        self.sb = sb; self.beats = sb['beats']; self.work = work; os.makedirs(work, exist_ok=True)
+    def __init__(self, sb, voice_mp3, work, sbp=None):
+        self.sb = sb; self.beats = [dict(b) for b in sb['beats']]; self.work = work; os.makedirs(work, exist_ok=True)
+        self.SC = load_scenes(sb, sbp)
         for b in self.beats:
-            if b['scene'] not in SCENES: raise SystemExit(f"unknown scene {b['scene']}")
+            if b['scene'] not in self.SC: raise SystemExit(f"unknown scene {b['scene']}")
         self.raw = os.path.join(work, 'voice_raw.wav')
         subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-i', voice_mp3, '-ar', '48000', '-ac', '1', self.raw], check=True)
         segs, dur = speech_segments(self.raw); bnd = align(self.beats, segs)
@@ -322,11 +334,15 @@ class Reel:
         ends = [g[0] if kind == 'g' else g for kind, g in bnd] + [segs[-1][1]]
         self.b0 = [fwd(s) for s in starts]; self.b1 = [fwd(e) for e in ends]
         self.cut = [0.] + [max(self.b1[i - 1] + .02, self.b0[i] - CUT_LEAD) for i in range(1, len(self.beats))]
+        fsegs = [(fwd(a), fwd(b)) for a, b in segs]
+        for i, b in enumerate(self.beats):
+            b['_segs'] = [(a - self.cut[i], e - self.cut[i]) for a, e in fsegs if a >= self.b0[i] - .05 and e <= self.b1[i] + .05]
+            b['_say0'] = self.b0[i] - self.cut[i]
         self.total = self.b1[-1] + TAIL; self.t_loop = self.total - LOOP_X; self.nf = int(round(self.total * FPS))
         # captions (no caption while the hook is on screen: the hook IS the text)
         self.caps = []
         for i, b in enumerate(self.beats):
-            if b['scene'] == 'hook': continue
+            if i == 0 or b['scene'] == 'hook': continue
             ch = caption_chunks(b['say']); n = sum(len(c) for c in ch); t = self.b0[i]; span = self.b1[i] - self.b0[i]
             for c in ch:
                 d = span * len(c) / n; self.caps.append((t, t + d, cap_layout(t, t + d, c))); t += d
@@ -340,7 +356,7 @@ class Reel:
     def scene_at(self, t): return max(0, bisect.bisect_right(self.cut, t) - 1)
     def page(self, i, t, bs):
         pg = Page(bs); b = self.beats[i]; u = t - self.cut[i] if i else t; D = (self.cut[i + 1] if i + 1 < len(self.cut) else self.t_loop) - self.cut[i]
-        SCENES[b['scene']][0](pg, u, D, b, self.seeds[i]); return pg
+        self.SC[b['scene']][0](pg, u, D, b, self.seeds[i]); return pg
     def cam(self, i, t):
         z0, z1, x0, x1, y0, y1, r0, r1 = self.cams[i]; t0 = self.cut[i]; t1 = self.cut[i + 1] if i + 1 < len(self.cut) else self.t_loop
         q = ease(clamp((t - t0) / max(.1, t1 - t0))); return (lerp(z0, z1, q), lerp(x0, x1, q), lerp(y0, y1, q), lerp(r0, r1, q))
@@ -372,7 +388,7 @@ class Reel:
         n = int((self.total + .3) * X.SR); fx = np.zeros(n); o = []
         for i, b in enumerate(self.beats):
             D = (self.cut[i + 1] if i + 1 < len(self.cut) else self.t_loop) - self.cut[i]
-            o += [(self.cut[i] + t, s) for t, s in SCENES[b['scene']][1](D, b, self.seeds[i])]
+            o += [(self.cut[i] + t, s) for t, s in self.SC[b['scene']][1](D, b, self.seeds[i])]
             if i: o.append((self.cut[i] - .01, X.flick(.09 + .01 * (i % 5), .14, 600 + 70 * (i * 7 % 9), 3200 + 250 * (i * 5 % 8), i + 20)))
         o += [(self.t_loop + .02, X.flick(.16, .12, 600, 4200, 9)), (self.t_loop + .26, X.thud(60, .5, .3))]
         for at, s in o: X.place(fx, at, s)
@@ -388,7 +404,7 @@ class Reel:
         subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-i', raw, '-af', af, '-ar', '48000', out], check=True)
 
 def _render_part(args):
-    sbp, voice, work, a, b, out = args; R = Reel(json.load(open(sbp)), voice, work + f'/w{a}')
+    sbp, voice, work, a, b, out = args; R = Reel(json.load(open(sbp)), voice, work + f'/w{a}', sbp)
     tmp = out.replace('.mp4', '.tmp.mp4')
     p = subprocess.Popen(['ffmpeg', '-y', '-loglevel', 'error', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', f'{W}x{H}', '-r', str(FPS), '-i', '-',
                           '-c:v', 'libx264', '-crf', '18', '-preset', 'veryfast', '-pix_fmt', 'yuv420p', tmp], stdin=subprocess.PIPE)
@@ -399,7 +415,7 @@ def _render_part(args):
 
 def main():
     sbp, voice, od = sys.argv[1:4]; check = '--check' in sys.argv; sb = json.load(open(sbp)); os.makedirs(od, exist_ok=True)
-    work = os.path.join(od, 'work_' + sb['id']); R = Reel(sb, voice, work)
+    work = os.path.join(od, 'work_' + sb['id']); R = Reel(sb, voice, work, sbp)
     print(f"{sb['id']}: {R.total:.2f}s, {R.nf} frames, beats at", [round(c, 2) for c in R.cut])
     # key frames: the busiest moment of every scene, plus the hook build-up
     keys = [0, 4, 9, 15]

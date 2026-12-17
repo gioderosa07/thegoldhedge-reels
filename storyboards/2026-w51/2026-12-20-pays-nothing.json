@@ -4,7 +4,7 @@
  "beats": [
   {
    "say": "Gold pays you nothing. That's the problem.",
-   "scene": "hook",
+   "scene": "nothing",
    "kicker": "gold pays you",
    "words": [
     "NOTHING"
@@ -12,8 +12,8 @@
   },
   {
    "say": "When *cash* pays more, *holding gold* costs you more.",
-   "scene": "versus",
-   "title": "COST",
+   "scene": "cost",
+   "title": "COST OF HOLDING",
    "a_label": "what cash pays",
    "b_label": "what gold pays",
    "a": 0.9,
@@ -21,7 +21,7 @@
   },
   {
    "say": "That's why gold often *slips* when *rates rise.*",
-   "scene": "chart",
+   "scene": "ratesgold",
    "kicker": "when rates rise",
    "shape": "down"
   },
@@ -53,5 +53,6 @@
  "sources": [
   "Fed funds target range 4.00-4.25% since Dec 9/10, 2026: Federal Reserve via kalshi.com market notes"
  ],
- "script": "Gold pays you nothing. That's the problem. When cash pays more, holding gold costs you more. That's why gold often slips when rates rise. And the Fed is now at four to four and a quarter. But it's not automatic. Gold also trades fear and inflation. Watch real rates, not just the headline."
+ "script": "Gold pays you nothing. That's the problem. When cash pays more, holding gold costs you more. That's why gold often slips when rates rise. And the Fed is now at four to four and a quarter. But it's not automatic. Gold also trades fear and inflation. Watch real rates, not just the headline.",
+ "module": "mods/w51.py"
 }

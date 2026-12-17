@@ -13,20 +13,20 @@
   },
   {
    "say": "*PCE* comes out at *eight thirty* New York time.",
-   "scene": "number",
+   "scene": "clock",
    "kicker": "Dec 23, PCE",
    "value": "8:30 ET"
   },
   {
    "say": "The last *CPI* showed prices up *three point seven percent.*",
-   "scene": "number",
+   "scene": "cpi",
    "kicker": "November CPI",
    "value": "3.7%",
    "sub": "year over year"
   },
   {
    "say": "The Fed's target is *two.*",
-   "scene": "versus",
+   "scene": "target",
    "title": "TARGET",
    "a_label": "inflation now (CPI)",
    "b_label": "the Fed's target",
@@ -54,5 +54,6 @@
   "PCE (November) and Q3 GDP third estimate on Dec 23, 8:30 a.m. ET: BEA release schedule, financecalendar.com",
   "CPI +3.7% y/y in November, released Dec 10: BLS via kalshi.com market note"
  ],
- "script": "Tomorrow, the Fed's favorite inflation number. PCE comes out at eight thirty New York time. The last CPI showed prices up three point seven percent. The Fed's target is two. A hot number keeps more hikes priced. A cool one gives gold some relief. Watch the core number."
+ "script": "Tomorrow, the Fed's favorite inflation number. PCE comes out at eight thirty New York time. The last CPI showed prices up three point seven percent. The Fed's target is two. A hot number keeps more hikes priced. A cool one gives gold some relief. Watch the core number.",
+ "module": "mods/w51.py"
 }
