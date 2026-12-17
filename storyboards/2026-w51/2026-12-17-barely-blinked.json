@@ -1,0 +1,36 @@
+{
+ "id": "2026-12-17-barely-blinked",
+ "publish": "2026-12-17T20:00:00+01:00",
+ "module": "mods/blink.py",
+ "beats": [
+  {
+   "say": "The ECB just hiked. Gold barely blinked.",
+   "scene": "bhook"
+  },
+  {
+   "say": "After the *June* hike, gold in euros was *little changed.*",
+   "scene": "june"
+  },
+  {
+   "say": "In *September,* it slipped about *six tenths of a percent.*",
+   "scene": "sept"
+  },
+  {
+   "say": "Gold is priced in *dollars,* so the *Fed* tends to matter more.",
+   "scene": "balance"
+  },
+  {
+   "say": "*Watch* Washington, not Frankfurt.",
+   "scene": "cta",
+   "word": "WATCH",
+   "bubble": "Washington"
+  }
+ ],
+ "ig_caption": "the ecb raised rates again today, its third hike this year.\n\nlooking back at the last ones: after the june hike gold in euros was barely changed, after september it slipped about 0.6% on the day.\n\ngold is priced in dollars, so the fed tends to move it more than frankfurt. that's where i keep my eyes.\n\ndo you watch the ecb at all when you trade gold?\n\nnfa, just how i read it.\n\n#gold #goldprice #ecb #fed #macro",
+ "sources": [
+  "ECB deposit rate 2.50% to 2.75% on Dec 17, 2026, third hike of the year: stockanalysis.com, Korea Times",
+  "June 11, 2026 hike: spot gold at EUR 3,530.36, relatively unchanged on the day: Kitco News",
+  "Sept 10, 2026 hike: spot gold at EUR 3,760.33, down 0.62% on the day: Kitco News"
+ ],
+ "script": "The ECB just hiked. Gold barely blinked. After the June hike, gold in euros was little changed. In September, it slipped about six tenths of a percent. Gold is priced in dollars, so the Fed tends to matter more. Watch Washington, not Frankfurt."
+}
