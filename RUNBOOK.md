@@ -11,6 +11,31 @@ TikTok is not part of this. Never publish anything he has not approved in this s
 - Connectors used: ElevenLabs (custom connector "Elevenlabs MCP") and "Windsor.ai for Social Media" (Instagram account id `17841464863927041`, @thegoldhedge).
 
 ## 1. Topics and scripts (do the research yourself, cite everything)
+
+### 1a. How to pick the 7 topics — this decides whether a reel is seen at all
+Measured on the first 11 reels of the page (read on 18 Dec 2026, Windsor `instagram` connector):
+
+| average watch time | number of reels | median views |
+|---|---|---|
+| 12 s and over | 5 | 1,730 |
+| under 9 s | 6 | 232 |
+
+Correlation between average watch time and views: 0.71. Nothing else in the data comes close. Instagram shows the reel to more people
+only if the people who got it stayed.
+
+- The reels that held attention told the viewer about a RISK THEY FACE or SOMETHING ABOUT TO HAPPEN to them: "3 things to watch" (2,537 views),
+  a trap that squeezes anyone who sold (1,945), data due at 13:30 (1,730), a buyer that is still buying (1,639).
+- The reels that failed REPORTED SOMETHING THAT HAD ALREADY HAPPENED or described a data source: the ECB hiked (151 views), the dot plot (261),
+  a COT report (115), a past drawdown (203). All of them: zero or one share, at most two saves.
+- So apply this test to every topic BEFORE writing a word: can the opening line say what this costs the viewer, or what is coming at them?
+  If the only honest answer is "this happened", drop the topic. A past event may appear as the evidence INSIDE a reel whose subject is
+  what it means for the days ahead, never as the subject itself.
+- Prefer, in this order: the week's calendar (releases, meetings, expiries, thin-liquidity days), recurring traps and mistakes, mechanics the
+  viewer can act on. At most ONE "what just happened" reel in a batch of seven, and only if it changes what the viewer should do next.
+- A louder hook is not the fix for a weak subject: the 17 Dec reel had the most aggressive hook of the month and the worst retention of the
+  month (4.2 s). Spend the effort on choosing a subject that matters, then open on it plainly.
+
+### 1b. Writing them
 - Cover the 7 days starting the day after the batch is approved. Pick topics that stay true for the whole week: scheduled events in that window
   (data releases, central bank meetings), fresh data (World Gold Council, CPI), and evergreen mechanics (real rates, dollar, liquidity).
 - Verify every number with a search; keep the source list per reel. Charts are schematic; only sourced numbers go on screen.
@@ -81,3 +106,18 @@ TikTok is not part of this. Never publish anything he has not approved in this s
 - The task publishes that one post with instagram_create_video_post, adds the sources as the first comment (instagram_create_comment),
   tells him in Italian in one line that it is live with the link, and does nothing else.
 - If a post fails, retry once; if it still fails, tell him and attach the video so he can post it by hand.
+
+## 6. Measure it every week (before picking the next topics)
+Read the last 30 days from the Windsor `instagram` connector before writing the new batch, and let the numbers pick the next topics.
+Fields: `timestamp, media_product_type, media_shortcode, media_views, media_reach, media_reel_avg_watch_time` (milliseconds),
+`media_reel_skip_rate, media_saved, media_shares, media_like_count`. Filter to `media_product_type = REELS`; the carousel is a different format.
+
+- `media_follows` comes back EMPTY for this account, so per-reel follower attribution is not available: judge conversion by the account's
+  total follower count over time, not per reel.
+- `media_comments_count` counts our own sources comment, so subtract one per reel before calling anything "engagement".
+- The trial plan only holds 30 days of history, so keep a running note of each week's numbers in the message to Giovanni.
+- Report to him in one line: median views, median average watch time, and whether watch time went up or down against the week before.
+- Benchmarks as of 18 Dec 2026, over 11 reels: 11,936 views, 9,560 reach, 134 likes, 92 saves, 52 shares, median 1,249 views,
+  median average watch 8.4 s. Beat the watch time first; views follow it.
+- The follow sign-off added 4 s to every reel from 18 Dec. If median average watch time drops the week after, cut the sign-off to about 2 s
+  (drop the ingot row, keep FOLLOW and the handle) rather than keeping a sign-off that costs reach.
