@@ -245,7 +245,7 @@ class Page:
     def lockup(self, cx, cy, size=24):
         f = Fn('semi', size); word = 'THE GOLD HEDGE'; sp = size * .22
         tw = (sum(f.getlength(ch) for ch in word)) / S + sp * (len(word) - 1); iw = size * 1.9; gap = size * .7; tot = iw + gap + tw
-        self.ingot(cx - tot / 2 + iw / 2, cy, iw)
+        self.ingot(cx - tot / 2 + iw / 2, cy + 4 + size / 24, iw)      # +4: cancels the gold plate's misregistration (REG) so the ingot sits level with the lettering
         self.spaced('k', cx - tot / 2 + iw + gap, cy + 1, word, f, sp, 'lm')
 
 # ------------------------------------------------------------------ compose
