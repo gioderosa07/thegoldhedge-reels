@@ -1,7 +1,8 @@
 # The Gold Hedge: weekly reel batch (runbook for Claude)
 
 Giovanni (Italian speaker; reply to him in Italian) runs The Gold Hedge, an English-language Instagram page about gold.
-Every week Claude prepares 7 reels, one per day at 20:00 Europe/Rome, gets his explicit OK on the batch, then publishes them on Instagram.
+Every week Claude prepares 7 reels, one per day at 21:00 Europe/Rome (15:00 New York; the audience is US, UK and Canada), gets his explicit OK
+on the batch, then publishes them on Instagram from the cloud, so they go out with his Mac switched off.
 TikTok is not part of this. Never publish anything he has not approved in this session.
 
 ## 0. Setup
@@ -28,12 +29,22 @@ TikTok is not part of this. Never publish anything he has not approved in this s
 - Engine: `engine/build.py` (read its docstring). Each reel gets hand-made scenes in a module (`storyboards/<week>/mods/<week>.py`,
   see `storyboards/2026-w51/mods/w51.py`): topic-specific drawings (staircases, thermometers, calendars, seesaws, ingots, forecast lines),
   timed to the words with `b['_segs']`. Library scenes are fine where they fit.
-- Hook scene: the text itself is the hook, stamped on from frame 0 (no camera bounce, no zoom). The logo never moves.
+- Hook scene: the text itself is the hook, stamped on from frame 0 (no camera bounce, no zoom). Draw a hook scene for that topic, never the
+  same hook twice in a week (see `mods/hooks.py`: tug of war, falling ingots, calendar, tree, dollar ceiling...). Give each reel a closing
+  scene of its own too, different from the other six.
+- Transitions: alternate `'wipe'` and `'push'` on `b['enter']` between scenes. The logo band and the caption band are blanked during a push,
+  so a sliding page never crosses them.
+- The logo lockup never moves and never zooms, and its ingot is vertically centred on the lettering (the gold plate's misregistration is
+  cancelled inside `lockup()` in engine/ink.py; do not reintroduce it).
 - Look: two inks only (black + gold) on cream paper, Lora + Inter Display, hand-drawn marker strokes, gold highlighter slabs.
   Keep everything inside x 150-930, nothing touching the caption band (y ~1350-1450). Nothing out of place, no tiny useless labels.
   Calm pace: the viewer must have time to read.
 - `python3 engine/build.py <storyboard> audio/<id>.mp3 <outdir> --check` -> look at the sheet, fix every overlap or awkward spacing, repeat.
-- Full render without --check, check loudness (about -15 LUFS) and a few frames of the mp4.
+- Full render without --check, then LOOK at the frames before sending anything: a contact sheet
+  (`ffmpeg -ss 3 -i <id>.mp4 -vf "fps=1.5,crop=1080:1500:0:200,scale=240:-1,tile=8x5" -frames:v 1 sheet.png`) plus zoomed crops of any
+  crowded moment. Fix every arrow, circle, label or falling object that touches other graphics or text, and any page that crosses the logo
+  or caption band. An X or a dashed line drawn deliberately over something is meant to be there; leave it.
+- Check loudness (about -15 LUFS).
 - Copy to `videos/<id>.mp4` and the cover to `covers/<id>.jpg` (JPEG), commit, push.
 
 ## 4. Ask for the OK (mandatory)
@@ -41,10 +52,12 @@ TikTok is not part of this. Never publish anything he has not approved in this s
 - If he asks for changes, change those reels and send them again. Publish nothing without his OK for these specific reels.
 
 ## 5. After the OK: schedule and publish
-- For each reel, send_later into this same session at `<date>T20:00:00[Europe/Rome]`, message: publish reel <id> now.
-- When it fires: instagram_create_video_post with account `17841464863927041`,
-  video_url `https://raw.githubusercontent.com/gioderosa07/thegoldhedge-reels/main/videos/<id>.mp4`
-  (if he has turned on GitHub Pages, prefer `https://gioderosa07.github.io/thegoldhedge-reels/videos/<id>.mp4`),
-  cover_url the matching covers/<id>.jpg link, caption = ig_caption, is_ai_generated = true.
-  Then add a first comment with the sources (instagram_create_comment) and tell him in one line that it is live.
+- One cloud scheduled task per reel: `create_trigger` with `run_once_at` = `<date>T21:00:00[Europe/Rome]`, no `requires_local_device`,
+  push notifications on. Never `send_later` and never bound to his Mac: those only fire with the Mac awake.
+- Write the whole post into the task's prompt, so it needs no repo access: account `17841464863927041`,
+  video_url `https://gioderosa07.github.io/thegoldhedge-reels/videos/<id>.mp4`
+  (fallback `https://raw.githubusercontent.com/gioderosa07/thegoldhedge-reels/main/videos/<id>.mp4`), the matching covers/<id>.jpg,
+  is_ai_generated = true, and the caption and the sources comment copied out in full between markers.
+- The task publishes that one post with instagram_create_video_post, adds the sources as the first comment (instagram_create_comment),
+  tells him in Italian in one line that it is live with the link, and does nothing else.
 - If a post fails, retry once; if it still fails, tell him and attach the video so he can post it by hand.
