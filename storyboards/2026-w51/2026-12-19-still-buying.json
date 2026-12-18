@@ -1,61 +1,61 @@
 {
- "id": "2026-12-19-still-buying",
- "publish": "2026-12-19T20:00:00+01:00",
- "beats": [
-  {
-   "say": "Rates are rising. Central banks are still buying gold.",
-   "scene": "h_still"
-  },
-  {
-   "say": "In the *third quarter* they bought *three hundred twenty-one tonnes.*",
-   "scene": "321",
-   "kicker": "Q3 2026, central banks",
-   "value": "321 t",
-   "enter": "push"
-  },
-  {
-   "say": "*Well above* their *five-year average.*",
-   "scene": "avg",
-   "lines": [
-    "well above the",
-    "5-YEAR",
-    "average"
-   ],
-   "key": 1,
-   "enter": "wipe"
-  },
-  {
-   "say": "*Poland* and *China* led the reported buying.",
-   "scene": "stack",
-   "kicker": "who led",
-   "items": [
-    "Poland",
-    "China"
-   ],
-   "enter": "push"
-  },
-  {
-   "say": "Gold pays *no interest,* and they keep buying it anyway.",
-   "scene": "verdict",
-   "kicker": "gold pays no",
-   "word": "INTEREST",
-   "mark": "cross",
-   "sub": "and they keep buying",
-   "enter": "wipe"
-  },
-  {
-   "say": "*Watch* the next *World Gold Council* data.",
-   "scene": "f_bars",
-   "enter": "wipe"
-  }
- ],
- "ig_caption": "rates are going up and central banks are still buying gold.\n\nin q3 they bought 321 tonnes, well above their five-year quarterly average. poland and china led the reported buying.\n\nwhat surprised me is that they keep adding an asset that pays no interest, right when cash pays more.\n\nwhy do you think they keep buying?\n\nnfa, just how i read it.\n\n#gold #goldprice #macro #centralbanks #investing",
- "sources": [
-  "Central bank demand 321t in Q3 2026, well above five-year quarterly average; Poland and China lead: World Gold Council, Gold Demand Trends Q3 2026"
- ],
- "script": "Rates are rising. Central banks are still buying gold. In the third quarter they bought three hundred twenty-one tonnes. Well above their five-year average. Poland and China led the reported buying. Gold pays no interest, and they keep buying it anyway. Watch the next World Gold Council data.",
- "module": [
-  "mods/w51.py",
-  "mods/hooks.py"
- ]
+  "id": "2026-12-19-still-buying",
+  "publish": "2026-12-19T20:00:00+01:00",
+  "beats": [
+    {
+      "say": "Rates are rising. Central banks are still buying gold.",
+      "scene": "h_still"
+    },
+    {
+      "say": "In the *third quarter* they bought *three hundred twenty-one tonnes.*",
+      "scene": "321",
+      "kicker": "Q3 2026, central banks",
+      "value": "321 t",
+      "enter": "push"
+    },
+    {
+      "say": "*Well above* their *five-year average.*",
+      "scene": "avg",
+      "lines": [
+        "well above the",
+        "5-YEAR",
+        "average"
+      ],
+      "key": 1,
+      "enter": "wipe"
+    },
+    {
+      "say": "*Poland* and *China* led the reported buying.",
+      "scene": "stack",
+      "kicker": "who led",
+      "items": [
+        "Poland",
+        "China"
+      ],
+      "enter": "push"
+    },
+    {
+      "say": "Gold pays *no interest,* and they keep buying it anyway.",
+      "scene": "verdict",
+      "kicker": "gold pays no",
+      "word": "INTEREST",
+      "mark": "cross",
+      "sub": "and they keep buying",
+      "enter": "wipe"
+    },
+    {
+      "say": "*Watch* the next *World Gold Council* data.",
+      "scene": "f_bars",
+      "enter": "wipe"
+    }
+  ],
+  "ig_caption": "central banks are still buying gold, even with rates rising.\n\nin q3 2026 they bought 321 tonnes, well above their five-year quarterly average, per world gold council data. poland and china led the reported buying.\n\ngold pays no interest and cash pays more right now, yet they keep adding it. my read is that for them gold is about safety in the reserves, and yield comes second.\n\nwhy do you think central banks keep buying gold?\n\nnfa, just how i read it.\n\n#gold #goldprice #centralbanks #worldgoldcouncil #goldinvesting",
+  "sources": [
+    "Central bank demand 321t in Q3 2026, well above five-year quarterly average; Poland and China lead: World Gold Council, Gold Demand Trends Q3 2026"
+  ],
+  "script": "Rates are rising. Central banks are still buying gold. In the third quarter they bought three hundred twenty-one tonnes. Well above their five-year average. Poland and China led the reported buying. Gold pays no interest, and they keep buying it anyway. Watch the next World Gold Council data.",
+  "module": [
+    "mods/w51.py",
+    "mods/hooks.py"
+  ]
 }

@@ -1,56 +1,56 @@
 {
- "id": "2026-12-23-christmas-week",
- "publish": "2026-12-23T20:00:00+01:00",
- "beats": [
-  {
-   "say": "Christmas week can fool you.",
-   "scene": "h_xmas"
-  },
-  {
-   "say": "Fewer traders are at their desks.",
-   "scene": "statement",
-   "lines": [
-    "fewer traders",
-    "AT THEIR DESKS"
-   ],
-   "key": 1,
-   "enter": "push"
-  },
-  {
-   "say": "With *thin volume,* small orders can move price *more than usual.*",
-   "scene": "chart",
-   "kicker": "thin volume",
-   "shape": "rise_fall",
-   "enter": "wipe"
-  },
-  {
-   "say": "And US markets *close* on *Christmas Day.*",
-   "scene": "calweek",
-   "kicker": "US markets closed",
-   "value": "Dec 25",
-   "enter": "push"
-  },
-  {
-   "say": "A big move this week isn't always a *new trend.*",
-   "scene": "verdict",
-   "kicker": "not always",
-   "word": "NEW TREND",
-   "mark": "cross",
-   "enter": "wipe"
-  },
-  {
-   "say": "*Wait* for *January volume* before you trust it.",
-   "scene": "f_vol",
-   "enter": "wipe"
-  }
- ],
- "ig_caption": "christmas week can fool you.\n\nfewer people are trading, so small orders can push price further than usual. us markets are also closed on christmas day.\n\nmy rule is simple: a big move this week isn't a new trend until january volume confirms it.\n\ndo you trade the holidays or take the week off?\n\nnfa, just how i read it.\n\n#gold #goldprice #macro #centralbanks #investing",
- "sources": [
-  "US markets closed on Christmas Day, week of Dec 21-25, 2026: thriveinmarkets.com economic calendar"
- ],
- "script": "Christmas week can fool you. Fewer traders are at their desks. With thin volume, small orders can move price more than usual. And US markets close on Christmas Day. A big move this week isn't always a new trend. Wait for January volume before you trust it.",
- "module": [
-  "mods/w51.py",
-  "mods/hooks.py"
- ]
+  "id": "2026-12-23-christmas-week",
+  "publish": "2026-12-23T20:00:00+01:00",
+  "beats": [
+    {
+      "say": "Christmas week can fool you.",
+      "scene": "h_xmas"
+    },
+    {
+      "say": "Fewer traders are at their desks.",
+      "scene": "statement",
+      "lines": [
+        "fewer traders",
+        "AT THEIR DESKS"
+      ],
+      "key": 1,
+      "enter": "push"
+    },
+    {
+      "say": "With *thin volume,* small orders can move price *more than usual.*",
+      "scene": "chart",
+      "kicker": "thin volume",
+      "shape": "rise_fall",
+      "enter": "wipe"
+    },
+    {
+      "say": "And US markets *close* on *Christmas Day.*",
+      "scene": "calweek",
+      "kicker": "US markets closed",
+      "value": "Dec 25",
+      "enter": "push"
+    },
+    {
+      "say": "A big move this week isn't always a *new trend.*",
+      "scene": "verdict",
+      "kicker": "not always",
+      "word": "NEW TREND",
+      "mark": "cross",
+      "enter": "wipe"
+    },
+    {
+      "say": "*Wait* for *January volume* before you trust it.",
+      "scene": "f_vol",
+      "enter": "wipe"
+    }
+  ],
+  "ig_caption": "trading gold in christmas week? careful with big moves.\n\nfewer traders are at their desks, so volume is thin and small orders can push the gold price further than usual. us markets are also closed on christmas day.\n\nmy rule: a big move this week isn't a new trend until january volume confirms it. send this to the friend who trades through the holidays.\n\ndo you trade the holidays or take the week off?\n\nnfa, just how i read it.\n\n#gold #goldprice #xauusd #trading #holidaytrading",
+  "sources": [
+    "US markets closed on Christmas Day, week of Dec 21-25, 2026: thriveinmarkets.com economic calendar"
+  ],
+  "script": "Christmas week can fool you. Fewer traders are at their desks. With thin volume, small orders can move price more than usual. And US markets close on Christmas Day. A big move this week isn't always a new trend. Wait for January volume before you trust it.",
+  "module": [
+    "mods/w51.py",
+    "mods/hooks.py"
+  ]
 }
