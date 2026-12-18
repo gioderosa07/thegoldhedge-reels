@@ -18,7 +18,13 @@ TikTok is not part of this. Never publish anything he has not approved in this s
 - Write `storyboards/<YYYY>-w<NN>/<date>-<slug>.json` exactly like `storyboards/2026-w51/*.json`:
   beats (say with *highlight* words, scene), ig_caption, sources, module.
 - IG caption style: lowercase, first person, short paragraphs, no bullets, no em dashes, no "Not X. Not Y. Just Z.", one real question at the end,
-  then "nfa, just how i read it." and about 5 hashtags. Keep opinions mild and factual (it goes out under his name).
+  then "nfa, just how i read it." Keep opinions mild and factual (it goes out under his name).
+- Caption SEO (Instagram search + Google index the caption): the FIRST LINE is the phrase people actually search for that topic
+  ("why does gold often fall when interest rates rise?", "goldman sachs gold forecast for 2027"), under 60 characters.
+  Weave the topic keywords in naturally (gold price, interest rates, central banks, dollar index, pce inflation...), no stuffing.
+  30-90 words before the hashtags. Exactly 5 hashtags (Instagram's hard cap), targeted to the topic (#gold #goldprice + 3 specific,
+  e.g. #ecb #pce #dxy #xauusd #goldforecast), never the same 5 on every post.
+  No engagement bait (no "comment YES", no "tag 3 friends"). A natural "send this to..." line at most once a week, where it fits.
 
 ## 2. Voiceovers
 - creative_create_flow, then creative_generate_speech per reel: voice_id `bIHbv24MWmeRgasZH58o` (Will - Relaxed Optimist), model `eleven_v4`, generations_count 1.
