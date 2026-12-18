@@ -60,8 +60,8 @@ def sc_cost(pg, u, D, b, sd):
     pg.hand('k', 330, 1060, 'gold', 'serif', 104, 700, rot=-1.5, seed=sd + 4, jit=.6, a=pn(u, t2, t2 + .25))
     pg.hand('k', 600, 1060, 'pays', 'serif-i', 72, 600, rot=-1, seed=sd + 6, jit=.8, a=pn(u, t2 + .15, t2 + .4))
     if u > t2 + .3:
-        pg.text('k', 780, 1060 + 150 * .33, '0', Fn('serif', 150, 700), 'ms', a=pn(u, t2 + .3, t2 + .5))
-        pg.circle(780, 1050, 95, 105, pn(u, t2 + .45, t2 + .9), 9, 'g', sd + 5)
+        pg.text('k', 790, 1060 + 150 * .33, '0', Fn('serif', 150, 700), 'ms', a=pn(u, t2 + .3, t2 + .5))
+        pg.circle(790, 1050, 76, 90, pn(u, t2 + .45, t2 + .9), 9, 'g', sd + 5)
 def cue_cost(D, b, sd):
     t1 = seg(b, 0)[0] + .2; t2 = seg(b, 1)[0]
     return [(.05, X.hlswipe(.36, .08, sd)), (.25, X.thud(72, .5, .5)), (t1, X.tap(1300, .08, sd)), (t1 + .4, X.scratch(.35, 1800, 6300, .07, 0, sd)),
@@ -87,12 +87,12 @@ def seesaw(pg, u, t0, left, right, sd, kick=None):
     pg.stroke([(lx, ly), (rx, ry)], 14, 'k', 1., sd, wa=.8)
     pg.stroke([(cx, cy + 8), (cx - 60, cy + 120), (cx + 60, cy + 120), (cx, cy + 8)], 9, 'k', 1., sd + 1, wa=.8)
     for x, y, (txt, ink_up), up in ((lx, ly, left, True), (rx, ry, right, False)):
-        lx_ = x + (110 if up else -110)
-        pg.hand('k', lx_, y - 80, txt, 'serif', 84, 700, rot=-1.5, seed=sd + 2 + int(up), jit=.6)
+        lx_ = x + (150 if up else -140)
+        pg.hand('k', lx_, y - 135, txt, 'serif', 84, 700, rot=-1.5, seed=sd + 2 + int(up), jit=.6)
         if u > t0 + .5:
-            ax = lx_ + (hw(txt, 'serif', 84, 700) / 2 + 40) * (1 if up else -1)
-            if up: pg.arrow((ax, y - 30), (ax, y - 140), 0., pn(u, t0 + .5, t0 + .8), 8, 'k', sd + 5, head=24)
-            else: pg.arrow((ax, y - 140), (ax, y - 30), 0., pn(u, t0 + .5, t0 + .8), 8, 'g', sd + 6, head=24)
+            ax = lx_ + (hw(txt, 'serif', 84, 700) / 2 + 64) * (-1 if up else 1)       # arrows on the outer sides, away from the pivot
+            if up: pg.arrow((ax, y - 85), (ax, y - 205), 0., pn(u, t0 + .5, t0 + .8), 8, 'k', sd + 5, head=24)
+            else: pg.arrow((ax, y - 205), (ax, y - 85), 0., pn(u, t0 + .5, t0 + .8), 8, 'g', sd + 6, head=24)
 def sc_ratesgold(pg, u, D, b, sd):
     kicker(pg, u, b.get('kicker', 'when rates rise'), 420, 0., sd)
     seesaw(pg, u, seg(b, 0)[0] + .6, ('rates', 'k'), ('gold', 'g'), sd + 10)
@@ -112,14 +112,14 @@ def cue_usdgold(D, b, sd):
 # ---------------- one ounce, two currencies
 def sc_fxtags(pg, u, D, b, sd):
     kicker(pg, u, 'for buyers in euros or yen', 400, 0., sd, 78)
-    if u > .3: pg.ingot(540, 760, 230 * (1.1 - .1 * pn(u, .3, .45, eout)))
+    if u > .3: pg.ingot(540, 700, 230 * (1.1 - .1 * pn(u, .3, .45, eout)))
     pg.hand('k', 540, 860, 'the same ounce', 'serif-i', 66, 600, rot=-1, seed=sd + 1, jit=.8, a=pn(u, .45, .7))
-    for j, (sym, x) in enumerate((('€', 300), ('¥', 780))):
+    for j, (sym, x) in enumerate((('€', 290), ('¥', 790))):
         tj = seg(b, 0)[0] + .5 + .35 * j
-        pg.text('k', x, 1040 + 130 * .33, sym, Fn('serif', 130, 700), 'ms', a=pn(u, tj, tj + .25))
-        pg.arrow((x + 85, 1080), (x + 85, 960), 0., pn(u, tj + .2, tj + .5), 8, 'k', sd + 2 + j, head=24)
+        pg.text('k', x, 1050 + 130 * .33, sym, Fn('serif', 130, 700), 'ms', a=pn(u, tj, tj + .25))
+        pg.arrow((x + 120, 1100), (x + 120, 975), 0., pn(u, tj + .2, tj + .5), 8, 'k', sd + 2 + j, head=24)
     t = seg(b, 1)[0] + .6
-    if u > t: slab_word(pg, 540, 1225, 'MORE EXPENSIVE', fit('MORE EXPENSIVE', 'serif', 700, 680, 110), pn(u, t, t + .3, eout), pn(u, t + .08, t + .3), sd + 4, -3, pad=28)
+    if u > t: slab_word(pg, 540, 1250, 'MORE EXPENSIVE', fit('MORE EXPENSIVE', 'serif', 700, 680, 110), pn(u, t, t + .3, eout), pn(u, t + .08, t + .3), sd + 4, -3, pad=28)
 def cue_fxtags(D, b, sd):
     t0 = seg(b, 0)[0] + .5; t = seg(b, 1)[0] + .6
     return [(0., X.tap(1400, .08, sd)), (.3, X.thud(90, .3, .3)), (t0, X.tap(1200, .08, sd)), (t0 + .35, X.tap(1500, .08, sd + 1)), (t0 + .2, X.scratch(.3, 1900, 6500, .06, 0, sd)),
@@ -163,7 +163,7 @@ def sc_cpi(pg, u, D, b, sd):
     thermo(pg, u, .3, 3.7, sd + 1)
     t = seg(b, 0)[0] + 2.0
     if u > t: slab_word(pg, 790, ty(3.7), '3.7%', 110, pn(u, t, t + .3, eout), pn(u, t + .08, t + .3), sd + 2, -3, pad=26)
-    pg.hand('k', 790, ty(3.7) + 100, 'year over year', 'serif-i', 50, 600, rot=-1, seed=sd + 3, jit=.8, a=pn(u, t + .4, t + .65))
+    pg.hand('k', 815, ty(3.7) + 114, 'year over year', 'serif-i', 50, 600, rot=-1, seed=sd + 3, jit=.8, a=pn(u, t + .4, t + .65))
 def cue_cpi(D, b, sd):
     t = seg(b, 0)[0] + 2.0
     return [(.05, X.tap(1300, .09, sd)), (.3, X.scratch(.8, 1200, 4000, .06, 0, sd)), (t, X.hlswipe(.3, .08, sd)), (t + .2, X.thud(80, .5, .5))]

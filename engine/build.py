@@ -172,7 +172,7 @@ def sc_verdict(pg, u, D, b, sd):
             dot(pg, 540, 965, 150, pn(u, t2, t2 + .18, eout))
             pg.stroke([(462, 976), (518, 1048), (634, 887)], 22, 'k', pn(u, t2 + .08, t2 + .36), sd + 2, wa=1., tin=.02, tout=.05)
     else:
-        pg.arrow((540, 1110), (540, 820), 0., pn(u, t2, t2 + .4), 9, 'k', sd + 2, head=34)
+        pg.arrow((540, 1100), (540, 835), 0., pn(u, t2, t2 + .4), 10, 'g', sd + 2, head=34)
         if u > t2 + .4: pg.cross(540, 965, 110, pn(u, t2 + .4, t2 + .75), 16, 'k', sd + 3)
     if b.get('sub'):
         t3 = min(t2 + 1.0, D * .7)
@@ -415,6 +415,10 @@ class Reel:
             ca = list(self.cam(i - 1, ta)); cb = list(self.cam(i, t)); ca[2] -= q * H; cb[2] += (1 - q) * H
             A = self.compose(pa, None, tuple(ca)); B = self.compose(pb, None, tuple(cb)); yb = int(round((1 - q) * H))
             img = A.copy(); img[yb:] = B[yb:]
+            band = int((LOGO_Y + 70) * 1)                                     # logo band: the sliding pages never cross it (paper colour only)
+            if 0 < q < 1:
+                blank = self.compose(Page(0), None, (1., 0., 0., 0.)); c0, c1 = int(CAP_Y - 90), int(CAP_Y + 110)   # caption band too
+                img[:band] = blank[:band]; img[c0:c1] = blank[c0:c1]
         else:
             A = self.compose(pa, None, self.cam(i - 1, ta)); B = self.compose(pb, None, self.cam(i, t))
             X0 = q * (W + 260) - 130; img = A.copy(); xi = int(max(0, min(W, X0)))

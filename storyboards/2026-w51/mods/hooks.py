@@ -22,11 +22,11 @@ def cue_h_tug(D, b, sd):
             (.29, X.stamp(.95, 58)), (.29, X.thud(58, .5, .5))] + cue_roll(.7, 1.7, sd) + [(1.7, X.scratch(.5, 1700, 6200, .08, 0, sd)), (2.1, X.thud(76, .35, .4))]
 
 # ---------------- 19/12  rates rising (arrow) / central banks STILL BUYING (ingots fall in)
-def drop(pg, u, t0, x, y, w, sd):
-    """an ingot falls from above, lands, squashes a little"""
+def drop(pg, u, t0, x, y, w, sd, fall=520, fade=.0):
+    """an ingot falls from above, lands, squashes a little (fall = how far it travels; fade = fade-in time for short drops)"""
     if u < t0: return
-    k = clamp((u - t0) / .26)
-    if k < 1: pg.ingot(x, lerp(y - 520, y, k * k), w); return
+    k = clamp((u - t0) / .26); a = 1. if fade <= 0 else clamp((u - t0) / fade)
+    if k < 1: pg.ingot(x, lerp(y - fall, y, k * k), w, a=a); return
     j = u - t0 - .26; yy = y - 14 * math.exp(-j * 11) * abs(math.sin(j * 17))
     pg.ingot(x, yy, w)
 def sc_h_still(pg, u, D, b, sd):
@@ -38,7 +38,7 @@ def sc_h_still(pg, u, D, b, sd):
     slam(pg, u, t1, lambda p: p.text('k', 540, 800 + 190 * .31, 'STILL', Fn('serif', 190, 700), 'ms'), 540, 800, .16, 1.24)
     s2 = fit('BUYING', 'serif', 700, 620, 200)
     slam(pg, u, t1 + .85, lambda p: slab_word(p, 540, 1010, 'BUYING', s2, 1, 1, sd + 3, -6), 540, 1010, .17, 1.2)
-    for j, (x, y) in enumerate(((470, 1230), (610, 1230), (540, 1160))): drop(pg, u, t1 + .5 + .22 * j, x, y, 130, sd)
+    for j, (x, y) in enumerate(((470, 1330), (610, 1330), (540, 1260))): drop(pg, u, t1 + .5 + .22 * j, x, y, 130, sd, fall=90, fade=.12)
 def cue_h_still(D, b, sd):
     t1 = seg(b, 1)[0]
     o = [(0., X.stamp(.95, 52)), (0., X.thud(50, .55, .5)), (0., X.tap(1350, .14, sd)), (.1, X.scratch(.45, 1700, 6200, .07, 0, sd)), (t1, X.stamp(.8, 54)), (t1, X.thud(72, .32, .4)),
@@ -52,7 +52,7 @@ def sc_h_nothing(pg, u, D, b, sd):
     s = fit('NOTHING', 'serif', 700, 700, 240)
     slam(pg, u, .14, lambda p: slab_word(p, 540, 630, 'NOTHING', s, 1, 1, sd + 1, -6), 540, 630, .17, 1.22)
     t = seg(b, 1)[0]
-    drop(pg, u, .5, 540, 1230, 360, sd)
+    drop(pg, u, .5, 540, 1230, 360, sd, fall=300, fade=.1)
     if u > 1.2:                                              # a "0" in a ring: the interest it pays
         pg.text('k', 860, 1160 + 110 * .33, '0%', Fn('serif', 110, 700), 'ms', a=pn(u, 1.2, 1.4))
         pg.circle(860, 1150, 108, 72, pn(u, 1.3, 1.8), 8, 'g', sd + 5)
@@ -76,8 +76,8 @@ def sc_h_dollar(pg, u, D, b, sd):
     if 0 < pd < 1: dot(pg, *DOLLAR[int(pd * (len(DOLLAR) - 1))], 14, 1.)
     if pd >= 1:
         dot(pg, *DOLLAR[-1], 14, 1.)
-        pg.dashed([(150, DOLLAR[-1][1]), (880, DOLLAR[-1][1])], 6, 'g', pn(u, 2.0, 2.4), sd + 4, dash=(18, 14))
-        pg.circle(DOLLAR[-1][0] - 6, DOLLAR[-1][1] + 4, 52, 52, pn(u, 2.15, 2.6), 8, 'k', sd + 5)
+        pg.dashed([(150, DOLLAR[-1][1]), (DOLLAR[-1][0] - 85, DOLLAR[-1][1])], 6, 'g', pn(u, 2.0, 2.4), sd + 4, dash=(18, 14))
+        pg.circle(DOLLAR[-1][0], DOLLAR[-1][1], 56, 56, pn(u, 2.15, 2.6), 8, 'k', sd + 5)
 def cue_h_dollar(D, b, sd):
     return [(0., X.stamp(.95, 52)), (0., X.thud(50, .55, .5)), (0., X.tap(1350, .14, sd)), (.13, X.hlswipe(.16, .1, sd)), (.14, X.stamp(.95, 56)), (.14, X.thud(58, .5, .5)),
             (.45, X.scratch(1.5, 2000, 7000, .05, 0, sd + 1)), (2.0, X.tap(1300, .08, sd + 2)), (2.15, X.scratch(.4, 1800, 6300, .07, 0, sd + 3)), (2.55, X.thud(76, .35, .4))]
@@ -93,7 +93,7 @@ def sc_h_pce(pg, u, D, b, sd):
         pg.hl(CX0 + 8, CX1 - 8, CY0 + 52, 92, pn(u, .5, .75, eout), seed=sd + 2, tilt=-1)
         pg.text('k', 540, CY0 + 52 + 62 * .31, 'DEC', Fn('serif', 62, 700), 'ms', a=pn(u, .62, .8))
     pg.text('k', 540, 905 + 250 * .31 - 30, '23', Fn('serif', 250, 700), 'ms', a=pn(u, .75, .95))
-    if u > .95: pg.circle(540, 855, 215, 155, pn(u, 1.0, 1.55), 9, 'g', sd + 3)
+    if u > .95: pg.circle(540, 855, 178, 128, pn(u, 1.0, 1.55), 9, 'g', sd + 3)
     t = seg(b, 0)[0] + 1.35
     slam(pg, u, t, lambda p: p.text('k', 540, 1250 + 150 * .31, 'PCE', Fn('serif', 150, 700), 'ms'), 540, 1250, .16, 1.24)
 def cue_h_pce(D, b, sd):
@@ -114,17 +114,17 @@ def sc_h_xmas(pg, u, D, b, sd):
     tree(pg, u, .4, sd + 2)
     if u > 1.35:
         k = pn(u, 1.35, 1.5, eout); dot(pg, 540, 770, 26 * k, 1.)
-    for j, (x, y) in enumerate(((505, 940), (585, 1080), (460, 1160), (630, 1175))):
+    for j, (x, y) in enumerate(((540, 862), (468, 1058), (612, 1058), (480, 1200), (600, 1200))):
         tj = 1.5 + .22 * j
         if u > tj: dot(pg, x, y, 15, pn(u, tj, tj + .12, eout))
     t = seg(b, 0)[0] + 1.2
-    pg.hand('k', 540, 1400, 'can fool you.', 'serif-i', 90, 600, rot=-1.6, seed=sd + 8, jit=.8, a=pn(u, t, t + .3))
-    if u > t + .3: pg.under(300, 780, 1448, pn(u, t + .3, t + .7), 8, 'g', sd + 9)
+    pg.hand('k', 540, 1450, 'can fool you.', 'serif-i', 90, 600, rot=-1.6, seed=sd + 8, jit=.8, a=pn(u, t, t + .3))
+    if u > t + .3: pg.under(300, 780, 1498, pn(u, t + .3, t + .7), 8, 'g', sd + 9)
 def cue_h_xmas(D, b, sd):
     t = seg(b, 0)[0] + 1.2
     return [(0., X.stamp(.95, 52)), (0., X.thud(50, .55, .5)), (0., X.tap(1350, .14, sd)), (.13, X.hlswipe(.16, .1, sd)), (.14, X.stamp(.95, 56)), (.14, X.thud(58, .5, .5)),
             (.4, X.scratch(.38, 1800, 6300, .07, 0, sd)), (.68, X.scratch(.38, 1800, 6300, .07, 0, sd + 1)), (.96, X.scratch(.38, 1800, 6300, .07, 0, sd + 2)),
-            (1.35, X.pop(980, .22)), (1.38, X.chime(1318, 1.2, .1))] + [(1.5 + .22 * j, X.pop(700 + 80 * j, .12)) for j in range(4)] + [(t, X.tap(1200, .08, sd + 3)), (t + .3, X.scratch(.4, 1900, 6500, .07, 0, sd + 4))]
+            (1.35, X.pop(980, .22)), (1.38, X.chime(1318, 1.2, .1))] + [(1.5 + .22 * j, X.pop(700 + 80 * j, .12)) for j in range(5)] + [(t, X.tap(1200, .08, sd + 3)), (t + .3, X.scratch(.4, 1900, 6500, .07, 0, sd + 4))]
 
 # ---------------- 24/12  Goldman's number rolls up to 4,650 and an arrow lands on the bullseye
 def sc_h_gs(pg, u, D, b, sd):
@@ -215,8 +215,8 @@ def sc_f_core(pg, u, D, b, sd):
     s = fit('CORE', 'serif', 700, 560, 260)
     slam(pg, u, .35, lambda p: slab_word(p, 540, 720, 'CORE', s, 1, 1, sd + 1, -5, pad=50), 540, 720, .17, 1.22)
     t = 1.2
-    pg.circle(540, 720, 330, 170, pn(u, t, t + .55), 10, 'k', sd + 2, turns=1.05)
-    pg.stroke([(750, 850), (860, 985)], 16, 'k', pn(u, t + .5, t + .75), sd + 3, wa=.5)
+    pg.circle(540, 720, 385, 185, pn(u, t, t + .55), 10, 'k', sd + 2, turns=1.05)
+    pg.stroke([(800, 860), (900, 985)], 16, 'k', pn(u, t + .5, t + .75), sd + 3, wa=.5)
     pg.hand('k', 540, 1130, 'number', 'serif-i', 84, 600, rot=-1.6, seed=sd + 4, jit=.8, a=pn(u, t + .7, t + 1.0))
 def cue_f_core(D, b, sd):
     return [(.1, X.tap(1300, .09, sd)), (.34, X.hlswipe(.3, .09, sd + 1)), (.36, X.stamp(.95, 56)), (.36, X.thud(60, .5, .5)), (1.2, X.scratch(.55, 1800, 6300, .07, 0, sd)), (1.75, X.tap(1400, .08, sd + 3)), (1.9, X.tap(1100, .08, sd + 4))]
