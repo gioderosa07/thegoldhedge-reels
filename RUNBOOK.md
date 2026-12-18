@@ -53,6 +53,20 @@ TikTok is not part of this. Never publish anything he has not approved in this s
 - Check loudness (about -15 LUFS).
 - Copy to `videos/<id>.mp4` and the cover to `covers/<id>.jpg` (JPEG), commit, push.
 
+## 3b. Follow sign-off (every reel ends with it)
+- Research (Dec 2026): sources agree on one ask per reel, tied to a benefit, said out loud AND written on screen, in the top two thirds of the
+  frame (the bottom is covered by the Instagram caption and buttons). Evidence on mid-video vs end placement is mixed and mostly from web/ad video,
+  so we keep one placement (the end) on every reel and compare follows per reach before changing it.
+- Scene `follow` in `storyboards/<week>/mods/follow.py` (slab FOLLOW, @thegoldhedge, 7 ingots, "every day"), identical on every reel.
+  Last beat of every storyboard: `{"say": "*Follow* The Gold Hedge | for *one gold read,* every day.", "scene": "follow", "enter": <the other one of wipe/push>}`;
+  add `mods/follow.py` to `module`. `|` in `say` is an explicit caption break (the first caption is "Follow The Gold Hedge").
+- Voice: the spoken line is one fixed clip, `audio/cta-follow.mp3` (Will, eleven_v4), reused on every reel, so do not generate it again.
+  Build `<id>.wav` = reel voiceover + 0.55 s silence + the clip (squeeze its comma pause to ~0.16 s, gain -1.2 dB) and pass that to build.py.
+  Keep the comma pause short: a pause longer than a real sentence gap makes the beat aligner cut in the wrong place. After every build check
+  that the last cut sits where the spoken CTA starts (voiceover length + 0.55 + 0.15 + 0.28 x number of original beats, about).
+- The closing scenes must not depend on the scene length D (a sign-off now follows them): use `dv(b, D)` from `mods/hooks.py`.
+- The caption already ends with one real question; do not add a second ask there.
+
 ## 4. Ask for the OK (mandatory)
 - Send Giovanni the 7 mp4 files (SendUserFile) plus a short kit (captions, sources) and ask him in Italian for an explicit OK on this batch.
 - If he asks for changes, change those reels and send them again. Publish nothing without his OK for these specific reels.

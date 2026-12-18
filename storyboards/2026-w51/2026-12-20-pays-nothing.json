@@ -1,60 +1,66 @@
 {
-  "id": "2026-12-20-pays-nothing",
-  "publish": "2026-12-20T20:00:00+01:00",
-  "beats": [
-    {
-      "say": "Gold pays you nothing. That's the problem.",
-      "scene": "h_nothing"
-    },
-    {
-      "say": "When *cash* pays more, *holding gold* costs you more.",
-      "scene": "cost",
-      "title": "COST OF HOLDING",
-      "a_label": "what cash pays",
-      "b_label": "what gold pays",
-      "a": 0.9,
-      "b": 0.04,
-      "enter": "wipe"
-    },
-    {
-      "say": "That's why gold often *slips* when *rates rise.*",
-      "scene": "ratesgold",
-      "kicker": "when rates rise",
-      "shape": "down",
-      "enter": "wipe"
-    },
-    {
-      "say": "And the *Fed* is now at *four to four and a quarter.*",
-      "scene": "number",
-      "kicker": "the Fed today",
-      "value": "4.00–4.25%",
-      "enter": "push"
-    },
-    {
-      "say": "But it's not automatic. Gold also trades *fear* and *inflation.*",
-      "scene": "stack",
-      "kicker": "gold also trades",
-      "items": [
-        "rates",
-        "fear",
-        "inflation"
-      ],
-      "key": 1,
-      "enter": "wipe"
-    },
-    {
-      "say": "*Watch* real rates, not just the headline.",
-      "scene": "f_real",
-      "enter": "wipe"
-    }
-  ],
-  "ig_caption": "why does gold often fall when interest rates rise?\n\ngold pays you nothing. no coupon, no dividend. so when cash pays more, holding gold costs you more, and with the fed now at 4 to 4.25% that cost is real.\n\nit's not automatic though. gold also trades fear and inflation, so i watch real interest rates more than the headline fed rate.\n\ndo you track real rates or only the fed rate?\n\nnfa, just how i read it.\n\n#gold #goldprice #interestrates #federalreserve #macro",
-  "sources": [
-    "Fed funds target range 4.00-4.25% since Dec 9/10, 2026: Federal Reserve via kalshi.com market notes"
-  ],
-  "script": "Gold pays you nothing. That's the problem. When cash pays more, holding gold costs you more. That's why gold often slips when rates rise. And the Fed is now at four to four and a quarter. But it's not automatic. Gold also trades fear and inflation. Watch real rates, not just the headline.",
-  "module": [
-    "mods/w51.py",
-    "mods/hooks.py"
-  ]
+ "id": "2026-12-20-pays-nothing",
+ "publish": "2026-12-20T20:00:00+01:00",
+ "beats": [
+  {
+   "say": "Gold pays you nothing. That's the problem.",
+   "scene": "h_nothing"
+  },
+  {
+   "say": "When *cash* pays more, *holding gold* costs you more.",
+   "scene": "cost",
+   "title": "COST OF HOLDING",
+   "a_label": "what cash pays",
+   "b_label": "what gold pays",
+   "a": 0.9,
+   "b": 0.04,
+   "enter": "wipe"
+  },
+  {
+   "say": "That's why gold often *slips* when *rates rise.*",
+   "scene": "ratesgold",
+   "kicker": "when rates rise",
+   "shape": "down",
+   "enter": "wipe"
+  },
+  {
+   "say": "And the *Fed* is now at *four to four and a quarter.*",
+   "scene": "number",
+   "kicker": "the Fed today",
+   "value": "4.00–4.25%",
+   "enter": "push"
+  },
+  {
+   "say": "But it's not automatic. Gold also trades *fear* and *inflation.*",
+   "scene": "stack",
+   "kicker": "gold also trades",
+   "items": [
+    "rates",
+    "fear",
+    "inflation"
+   ],
+   "key": 1,
+   "enter": "wipe"
+  },
+  {
+   "say": "*Watch* real rates, not just the headline.",
+   "scene": "f_real",
+   "enter": "wipe"
+  },
+  {
+   "say": "*Follow* The Gold Hedge | for *one gold read,* every day.",
+   "scene": "follow",
+   "enter": "push"
+  }
+ ],
+ "ig_caption": "why does gold often fall when interest rates rise?\n\ngold pays you nothing. no coupon, no dividend. so when cash pays more, holding gold costs you more, and with the fed now at 4 to 4.25% that cost is real.\n\nit's not automatic though. gold also trades fear and inflation, so i watch real interest rates more than the headline fed rate.\n\ndo you track real rates or only the fed rate?\n\nnfa, just how i read it.\n\n#gold #goldprice #interestrates #federalreserve #macro",
+ "sources": [
+  "Fed funds target range 4.00-4.25% since Dec 9/10, 2026: Federal Reserve via kalshi.com market notes"
+ ],
+ "script": "Gold pays you nothing. That's the problem. When cash pays more, holding gold costs you more. That's why gold often slips when rates rise. And the Fed is now at four to four and a quarter. But it's not automatic. Gold also trades fear and inflation. Watch real rates, not just the headline. Follow The Gold Hedge for one gold read, every day.",
+ "module": [
+  "mods/w51.py",
+  "mods/hooks.py",
+  "mods/follow.py"
+ ]
 }

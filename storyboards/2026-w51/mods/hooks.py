@@ -142,6 +142,10 @@ def cue_h_gs(D, b, sd):
             (1.3, X.tap(1300, .08, sd + 3)), (1.3, X.flick(.12, .12, 900, 4500, sd)), (1.55, X.thud(80, .5, .55)), (1.55, X.stamp(.6, 70)), (1.6, X.chime(1046, 1.2, .09))]
 
 # =================================================================== endings: one different closing picture per reel
+def dv(b, D):
+    """the scene length this closing picture used to have (voice end + .55 s) now that a sign-off scene follows it"""
+    s = b.get('_segs'); return s[-1][1] + .55 if s else D
+
 def ctaword(pg, u, w, sd, y=430, t0=.1):
     pg.hand('k', 540, y, w, 'serif-i', 92, 600, rot=-1.6, seed=sd, jit=.8, a=pn(u, t0, t0 + .3))
 
@@ -157,10 +161,10 @@ def sc_f_gauge(pg, u, D, b, sd):
     ang = math.radians(90 + 62 * math.exp(-(max(u - .9, 0)) / .9) * math.cos(max(u - .9, 0) * 6.2)) if u > .9 else math.radians(90 + 62)
     pg.stroke([(cx, cy), (cx + (R - 40) * math.cos(ang), cy - (R - 40) * math.sin(ang))], 12, 'g', pn(u, .85, 1.0), sd + 5, wa=.4)
     dot(pg, cx, cy, 20, pn(u, .85, 1.0))
-    t = max(D - 2.2, 1.8)
+    t = max(dv(b, D) - 2.2, 1.8)
     slam(pg, u, t, lambda p: slab_word(p, 540, 1190, 'JANUARY', 120, 1, 1, sd + 6, -4), 540, 1190, .17, 1.22)
 def cue_f_gauge(D, b, sd):
-    t = max(D - 2.2, 1.8)
+    t = max(dv(b, D) - 2.2, 1.8)
     return [(.1, X.tap(1300, .09, sd)), (.2, X.scratch(.6, 1700, 6200, .07, 0, sd)), (.9, X.flick(.14, .14, 800, 3500, sd)), (1.15, X.tap(900, .06, sd + 1)), (1.6, X.tap(1000, .05, sd + 2)),
             (t, X.hlswipe(.16, .1, sd + 3)), (t + .01, X.stamp(.8, 58)), (t + .01, X.thud(64, .45, .45))]
 
@@ -175,10 +179,10 @@ def sc_f_bars(pg, u, D, b, sd):
     t3 = .5 + .3 * 3 + .2
     pg.dashed([(840 - 55, base), (840 - 55, base - 380), (840 + 55, base - 380), (840 + 55, base)], 7, 'k', pn(u, t3, t3 + .5), sd + 2, dash=(20, 12))
     pg.text('k', 840, base - 190 + 120 * .33, '?', Fn('serif', 120, 700), 'ms', a=pn(u, t3 + .35, t3 + .6))
-    t = max(D - 2.2, t3 + .6)
+    t = max(dv(b, D) - 2.2, t3 + .6)
     slam(pg, u, t, lambda p: slab_word(p, 540, 1265, 'WGC DATA', 84, 1, 1, sd + 6, -3, pad=30), 540, 1265, .17, 1.22)
 def cue_f_bars(D, b, sd):
-    t3 = .5 + .3 * 3 + .2; t = max(D - 2.2, t3 + .6)
+    t3 = .5 + .3 * 3 + .2; t = max(dv(b, D) - 2.2, t3 + .6)
     return [(.1, X.tap(1300, .09, sd)), (.15, X.scratch(.35, 1700, 6200, .07, 0, sd))] + [(.5 + .3 * j, X.pop(500 + 90 * j, .2)) for j in range(3)] + \
            [(t3, X.scratch(.5, 1800, 6300, .06, 0, sd + 1)), (t3 + .45, X.tap(1500, .08, sd + 2)), (t, X.hlswipe(.14, .1, sd + 3)), (t + .01, X.stamp(.8, 58)), (t + .01, X.thud(64, .4, .4))]
 

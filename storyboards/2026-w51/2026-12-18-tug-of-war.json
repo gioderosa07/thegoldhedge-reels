@@ -1,45 +1,51 @@
 {
-  "id": "2026-12-18-tug-of-war",
-  "publish": "2026-12-18T20:00:00+01:00",
-  "module": [
-    "mods/tug.py",
-    "mods/hooks.py"
-  ],
-  "beats": [
-    {
-      "say": "Europe just raised its inflation forecast.",
-      "scene": "h_tug"
-    },
-    {
-      "say": "The *ECB* now sees *three point one percent* next year.",
-      "scene": "bars_now",
-      "enter": "wipe"
-    },
-    {
-      "say": "In *September* it said *two point five.*",
-      "scene": "bars_sep",
-      "enter": "push"
-    },
-    {
-      "say": "So *yesterday* it hiked again, to *two point seven five.*",
-      "scene": "ladder",
-      "enter": "wipe"
-    },
-    {
-      "say": "For gold, that's a *tug of war.* Higher rates pull it *down.* Sticky inflation pulls it *up.*",
-      "scene": "tug",
-      "enter": "push"
-    },
-    {
-      "say": "*Watch* which side wins in *January.*",
-      "scene": "f_gauge",
-      "enter": "wipe"
-    }
-  ],
-  "ig_caption": "ecb rate hike, and gold is stuck in a tug of war.\n\nthe ecb raised rates again yesterday to 2.75%, its third hike this year. its staff also lifted the 2027 inflation forecast to 3.1%, up from 2.5% in september.\n\nhigher interest rates pull gold down. sticky inflation pulls it up. for the gold price in january it comes down to which force is stronger, and i don't know yet.\n\nhigher rates or sticky inflation, which one wins for gold?\n\nnfa, just how i read it.\n\n#gold #goldprice #ecb #interestrates #inflation",
-  "sources": [
-    "ECB staff see 2027 inflation at 3.1%, up from 2.5% in September; deposit rate 2.50% to 2.75% on Dec 17: stockanalysis.com",
-    "Third hike of the year: Korea Times, Dec 17, 2026"
-  ],
-  "script": "Europe just raised its inflation forecast. The ECB now sees three point one percent next year. In September it said two point five. So yesterday it hiked again, to two point seven five. For gold, that's a tug of war. Higher rates pull it down. Sticky inflation pulls it up. Watch which side wins in January."
+ "id": "2026-12-18-tug-of-war",
+ "publish": "2026-12-18T20:00:00+01:00",
+ "module": [
+  "mods/tug.py",
+  "mods/hooks.py",
+  "mods/follow.py"
+ ],
+ "beats": [
+  {
+   "say": "Europe just raised its inflation forecast.",
+   "scene": "h_tug"
+  },
+  {
+   "say": "The *ECB* now sees *three point one percent* next year.",
+   "scene": "bars_now",
+   "enter": "wipe"
+  },
+  {
+   "say": "In *September* it said *two point five.*",
+   "scene": "bars_sep",
+   "enter": "push"
+  },
+  {
+   "say": "So *yesterday* it hiked again, to *two point seven five.*",
+   "scene": "ladder",
+   "enter": "wipe"
+  },
+  {
+   "say": "For gold, that's a *tug of war.* Higher rates pull it *down.* Sticky inflation pulls it *up.*",
+   "scene": "tug",
+   "enter": "push"
+  },
+  {
+   "say": "*Watch* which side wins in *January.*",
+   "scene": "f_gauge",
+   "enter": "wipe"
+  },
+  {
+   "say": "*Follow* The Gold Hedge | for *one gold read,* every day.",
+   "scene": "follow",
+   "enter": "push"
+  }
+ ],
+ "ig_caption": "ecb rate hike, and gold is stuck in a tug of war.\n\nthe ecb raised rates again yesterday to 2.75%, its third hike this year. its staff also lifted the 2027 inflation forecast to 3.1%, up from 2.5% in september.\n\nhigher interest rates pull gold down. sticky inflation pulls it up. for the gold price in january it comes down to which force is stronger, and i don't know yet.\n\nhigher rates or sticky inflation, which one wins for gold?\n\nnfa, just how i read it.\n\n#gold #goldprice #ecb #interestrates #inflation",
+ "sources": [
+  "ECB staff see 2027 inflation at 3.1%, up from 2.5% in September; deposit rate 2.50% to 2.75% on Dec 17: stockanalysis.com",
+  "Third hike of the year: Korea Times, Dec 17, 2026"
+ ],
+ "script": "Europe just raised its inflation forecast. The ECB now sees three point one percent next year. In September it said two point five. So yesterday it hiked again, to two point seven five. For gold, that's a tug of war. Higher rates pull it down. Sticky inflation pulls it up. Watch which side wins in January. Follow The Gold Hedge for one gold read, every day."
 }

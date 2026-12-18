@@ -275,11 +275,12 @@ def align_prop(beats, segs):
         used = best[1]; bnd.append(('g', gaps[used]))
     return bnd
 
-def clean(s): return re.sub(r'\s+', ' ', s.replace('*', '')).strip()
+def clean(s): return re.sub(r'\s+', ' ', s.replace('*', '').replace('|', '')).strip()
 
 # ------------------------------------------------------------------ captions
 def caption_chunks(say):
     """split a sentence into balanced caption chunks of about 18-30 characters; never a one-word stub"""
+    if '|' in say: return [c.strip() for c in say.split('|') if c.strip()]       # explicit caption breaks: "first part | second part"
     words = say.split(); L = len(clean(say)); n = max(1, round(L / 26))
     if n == 1: return [' '.join(words)]
     target = L / n; out = []; cur = []

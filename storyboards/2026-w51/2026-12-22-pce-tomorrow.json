@@ -1,60 +1,66 @@
 {
-  "id": "2026-12-22-pce-tomorrow",
-  "publish": "2026-12-22T20:00:00+01:00",
-  "beats": [
-    {
-      "say": "Tomorrow, the Fed's favorite inflation number.",
-      "scene": "h_pce"
-    },
-    {
-      "say": "*PCE* comes out at *eight thirty* New York time.",
-      "scene": "clock",
-      "kicker": "Dec 23, PCE",
-      "value": "8:30 ET",
-      "enter": "wipe"
-    },
-    {
-      "say": "The last *CPI* showed prices up *three point seven percent.*",
-      "scene": "cpi",
-      "kicker": "November CPI",
-      "value": "3.7%",
-      "sub": "year over year",
-      "enter": "push"
-    },
-    {
-      "say": "The Fed's target is *two.*",
-      "scene": "target",
-      "title": "TARGET",
-      "a_label": "inflation now (CPI)",
-      "b_label": "the Fed's target",
-      "a": 1.0,
-      "b": 0.54,
-      "enter": "wipe"
-    },
-    {
-      "say": "A *hot* number keeps more hikes priced. A *cool* one gives gold some *relief.*",
-      "scene": "stack",
-      "kicker": "two ways it goes",
-      "items": [
-        "hot: more hikes",
-        "cool: relief for gold"
-      ],
-      "enter": "push"
-    },
-    {
-      "say": "*Watch* the *core* number.",
-      "scene": "f_core",
-      "enter": "wipe"
-    }
-  ],
-  "ig_caption": "pce inflation comes out tomorrow. here's why gold cares.\n\nit lands at 8:30 new york time, and pce is the inflation measure the fed targets. the last cpi showed prices up 3.7% year over year, against a 2% target.\n\na hot pce keeps more rate hikes priced in. a cool one could give gold some room. i'll read core pce first.\n\nare you trading the pce release or waiting for the dust to settle?\n\nnfa, just how i read it.\n\n#gold #goldprice #pce #inflation #fed",
-  "sources": [
-    "PCE (November) and Q3 GDP third estimate on Dec 23, 8:30 a.m. ET: BEA release schedule, financecalendar.com",
-    "CPI +3.7% y/y in November, released Dec 10: BLS via kalshi.com market note"
-  ],
-  "script": "Tomorrow, the Fed's favorite inflation number. PCE comes out at eight thirty New York time. The last CPI showed prices up three point seven percent. The Fed's target is two. A hot number keeps more hikes priced. A cool one gives gold some relief. Watch the core number.",
-  "module": [
-    "mods/w51.py",
-    "mods/hooks.py"
-  ]
+ "id": "2026-12-22-pce-tomorrow",
+ "publish": "2026-12-22T20:00:00+01:00",
+ "beats": [
+  {
+   "say": "Tomorrow, the Fed's favorite inflation number.",
+   "scene": "h_pce"
+  },
+  {
+   "say": "*PCE* comes out at *eight thirty* New York time.",
+   "scene": "clock",
+   "kicker": "Dec 23, PCE",
+   "value": "8:30 ET",
+   "enter": "wipe"
+  },
+  {
+   "say": "The last *CPI* showed prices up *three point seven percent.*",
+   "scene": "cpi",
+   "kicker": "November CPI",
+   "value": "3.7%",
+   "sub": "year over year",
+   "enter": "push"
+  },
+  {
+   "say": "The Fed's target is *two.*",
+   "scene": "target",
+   "title": "TARGET",
+   "a_label": "inflation now (CPI)",
+   "b_label": "the Fed's target",
+   "a": 1.0,
+   "b": 0.54,
+   "enter": "wipe"
+  },
+  {
+   "say": "A *hot* number keeps more hikes priced. A *cool* one gives gold some *relief.*",
+   "scene": "stack",
+   "kicker": "two ways it goes",
+   "items": [
+    "hot: more hikes",
+    "cool: relief for gold"
+   ],
+   "enter": "push"
+  },
+  {
+   "say": "*Watch* the *core* number.",
+   "scene": "f_core",
+   "enter": "wipe"
+  },
+  {
+   "say": "*Follow* The Gold Hedge | for *one gold read,* every day.",
+   "scene": "follow",
+   "enter": "push"
+  }
+ ],
+ "ig_caption": "pce inflation comes out tomorrow. here's why gold cares.\n\nit lands at 8:30 new york time, and pce is the inflation measure the fed targets. the last cpi showed prices up 3.7% year over year, against a 2% target.\n\na hot pce keeps more rate hikes priced in. a cool one could give gold some room. i'll read core pce first.\n\nare you trading the pce release or waiting for the dust to settle?\n\nnfa, just how i read it.\n\n#gold #goldprice #pce #inflation #fed",
+ "sources": [
+  "PCE (November) and Q3 GDP third estimate on Dec 23, 8:30 a.m. ET: BEA release schedule, financecalendar.com",
+  "CPI +3.7% y/y in November, released Dec 10: BLS via kalshi.com market note"
+ ],
+ "script": "Tomorrow, the Fed's favorite inflation number. PCE comes out at eight thirty New York time. The last CPI showed prices up three point seven percent. The Fed's target is two. A hot number keeps more hikes priced. A cool one gives gold some relief. Watch the core number. Follow The Gold Hedge for one gold read, every day.",
+ "module": [
+  "mods/w51.py",
+  "mods/hooks.py",
+  "mods/follow.py"
+ ]
 }

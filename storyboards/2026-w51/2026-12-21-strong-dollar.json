@@ -1,52 +1,58 @@
 {
-  "id": "2026-12-21-strong-dollar",
-  "publish": "2026-12-21T20:00:00+01:00",
-  "beats": [
-    {
-      "say": "This month the dollar hit a twenty-month high.",
-      "scene": "h_dollar"
-    },
-    {
-      "say": "Gold is priced in *dollars.*",
-      "scene": "statement",
-      "lines": [
-        "gold is priced in",
-        "DOLLARS"
-      ],
-      "key": 1,
-      "enter": "push"
-    },
-    {
-      "say": "So for buyers in *euros* or *yen,* the same ounce gets *more expensive.*",
-      "scene": "fxtags",
-      "kicker": "for buyers in euros or yen",
-      "items": [
-        "same ounce",
-        "higher price"
-      ],
-      "key": 1,
-      "enter": "wipe"
-    },
-    {
-      "say": "*Demand* can cool, and gold feels the *pressure.*",
-      "scene": "usdgold",
-      "kicker": "demand can cool",
-      "shape": "down",
-      "enter": "push"
-    },
-    {
-      "say": "*Watch* the *dollar index* next to gold.",
-      "scene": "f_two",
-      "enter": "wipe"
-    }
-  ],
-  "ig_caption": "why a strong dollar weighs on gold.\n\nthe dollar index hit a 20-month high this month. gold is priced in dollars, so when the dollar strengthens the same ounce costs more in euros or yen. demand from those buyers can cool, and the gold price feels it.\n\nthat's why i keep the dollar index (dxy) open next to gold.\n\ndo you check the dollar before you look at gold?\n\nnfa, just how i read it.\n\n#gold #goldprice #dxy #usdollar #xauusd",
-  "sources": [
-    "Dollar index at over 20-month highs on Dec 14, 2026 (quote from Peter Grant): Khaleej Times"
-  ],
-  "script": "This month the dollar hit a twenty-month high. Gold is priced in dollars. So for buyers in euros or yen, the same ounce gets more expensive. Demand can cool, and gold feels the pressure. Watch the dollar index next to gold.",
-  "module": [
-    "mods/w51.py",
-    "mods/hooks.py"
-  ]
+ "id": "2026-12-21-strong-dollar",
+ "publish": "2026-12-21T20:00:00+01:00",
+ "beats": [
+  {
+   "say": "This month the dollar hit a twenty-month high.",
+   "scene": "h_dollar"
+  },
+  {
+   "say": "Gold is priced in *dollars.*",
+   "scene": "statement",
+   "lines": [
+    "gold is priced in",
+    "DOLLARS"
+   ],
+   "key": 1,
+   "enter": "push"
+  },
+  {
+   "say": "So for buyers in *euros* or *yen,* the same ounce gets *more expensive.*",
+   "scene": "fxtags",
+   "kicker": "for buyers in euros or yen",
+   "items": [
+    "same ounce",
+    "higher price"
+   ],
+   "key": 1,
+   "enter": "wipe"
+  },
+  {
+   "say": "*Demand* can cool, and gold feels the *pressure.*",
+   "scene": "usdgold",
+   "kicker": "demand can cool",
+   "shape": "down",
+   "enter": "push"
+  },
+  {
+   "say": "*Watch* the *dollar index* next to gold.",
+   "scene": "f_two",
+   "enter": "wipe"
+  },
+  {
+   "say": "*Follow* The Gold Hedge | for *one gold read,* every day.",
+   "scene": "follow",
+   "enter": "push"
+  }
+ ],
+ "ig_caption": "why a strong dollar weighs on gold.\n\nthe dollar index hit a 20-month high this month. gold is priced in dollars, so when the dollar strengthens the same ounce costs more in euros or yen. demand from those buyers can cool, and the gold price feels it.\n\nthat's why i keep the dollar index (dxy) open next to gold.\n\ndo you check the dollar before you look at gold?\n\nnfa, just how i read it.\n\n#gold #goldprice #dxy #usdollar #xauusd",
+ "sources": [
+  "Dollar index at over 20-month highs on Dec 14, 2026 (quote from Peter Grant): Khaleej Times"
+ ],
+ "script": "This month the dollar hit a twenty-month high. Gold is priced in dollars. So for buyers in euros or yen, the same ounce gets more expensive. Demand can cool, and gold feels the pressure. Watch the dollar index next to gold. Follow The Gold Hedge for one gold read, every day.",
+ "module": [
+  "mods/w51.py",
+  "mods/hooks.py",
+  "mods/follow.py"
+ ]
 }
