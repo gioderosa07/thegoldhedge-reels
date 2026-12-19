@@ -92,6 +92,40 @@ only if the people who got it stayed.
 - The closing scenes must not depend on the scene length D (a sign-off now follows them): use `dv(b, D)` from `mods/hooks.py`.
 - The caption already ends with one real question; do not add a second ask there.
 
+## 3c. Motion direction (from the reference video Giovanni sent on 19 Dec 2026; applies to every reel from now on)
+The reference is a 74 s explainer on why AI animation looks cheap and what a director decides before drawing. Its look (dark, glowing) is NOT ours:
+keep cream paper, two inks, hand-drawn marker. Take only the method. Everything below was read from its on-screen text and frames (not from its audio).
+
+Core idea: left alone, the model picks the safest option every time, and a thousand safe choices make one boring video. A longer prompt does not fix it;
+deciding the movement, the light and the sound BEFORE building does. So before writing a scene, write down for each beat four things:
+
+| track | the question to answer before drawing |
+|---|---|
+| movement | what moves, how fast at the start and the end, what is the one thing that stays still |
+| light | which single thing is the brightest / most inked spot, so the eye knows where to go |
+| camera | in our case: none. The logo and the frame never move; do the work with the elements, not the camera |
+| sound | which sound, on which frame, and how it changes from the one before (never the same sound pattern twice in a week) |
+
+Rules taken from it, with what they mean in our engine:
+1. **Start with movement, never one steady speed.** Nothing real moves at a constant speed. Use ease-in/ease-out (`ein`, `eout`, `eout2`, `ease`, in `engine/ink.py`) on every
+   drop, slide, stroke and count-up; no linear motion except a deliberate ticking clock. Check by eye on the contact sheet: equal spacing between
+   successive frames of a move means it is linear and must be changed.
+2. **Pull back before the move (anticipation).** A big move starts with a small opposite move: an ingot lifts a few px before it falls, a slab shrinks
+   2-3 % before it slams in, a pen stroke starts slightly behind the line. Keep it small and calm (our pace stays slow).
+3. **The body stops, the parts don't (follow-through).** When the main shape lands, the secondary parts keep going a beat longer: dust or ink specks
+   settle, the small ingot rocks once, an arrowhead overshoots and returns, an underline finishes after the word. Never everything stopping on the same frame.
+4. **One bright spot per scene.** The eye goes to the brightest thing; if everything is equally loud it has nowhere to go. Per scene there is exactly one
+   gold slab / one gold number as the focus, the rest in black line or faded. Do not highlight three things at once.
+5. **Leave out what the brain reads as fake.** Perfect symmetry, identical copies in a grid, mechanically even spacing, shapes that look stamped.
+   Vary size, angle and timing a little (our hand jitter is for this); no identical element repeated with the same delay.
+6. **Then sound, designed with the picture.** Sound carries the weight: a slam without a thud looks light. Each hit gets its sound on the same frame,
+   different families per reel, and the hook sound is decided together with the hook visual, not added after.
+7. **One idea per reel; decide it all before frame one.** The four tracks above go into the storyboard (in `notes`, one line per beat) before any scene is coded.
+
+Checks before sending (add to the frame check): (a) no linear move, (b) every landing has a follow-through, (c) one focal point per scene,
+(d) no identical repeated elements, (e) every visible hit has a sound on its frame.
+Source: Disney animation principles (Thomas and Johnston, "The Illusion of Life", 1981) as shown in the reference. Do not copy the reference's visuals or wording.
+
 ## 4. Ask for the OK (mandatory)
 - Send Giovanni the 7 mp4 files (SendUserFile) plus a short kit (captions, sources) and ask him in Italian for an explicit OK on this batch.
 - If he asks for changes, change those reels and send them again. Publish nothing without his OK for these specific reels.
