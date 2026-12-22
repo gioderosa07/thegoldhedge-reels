@@ -12,40 +12,47 @@ TikTok is not part of this. Never publish anything he has not approved in this s
 
 ## 1. Topics and scripts (do the research yourself, cite everything)
 
-### 1a. How to pick the 7 topics — this decides whether a reel is seen at all
-Measured on the first 11 reels of the page (read on 18 Dec 2026, Windsor `instagram` connector):
+### 1a. The page is EDUCATIONAL (Giovanni's decision, 22 Dec 2026; applies from the batch of 1 Jan 2027 on)
+The reels are made days or weeks ahead, so they cannot talk about live data. Real-time news and market reads go on Giovanni's Substack, not here.
+Every reel teaches something that stays true whenever it is watched: how gold works, mistakes and traps that come back every year,
+and past episodes to learn from (1980, 2008, 2011, 2013, 2020, the 2026 crash...).
 
-| average watch time | number of reels | median views |
+Never in a reel: "this week", "tomorrow", "today", a date still to come, the current price, current odds or forecasts, the latest release.
+A past event is fine as long as it is told as a lesson with its date ("in 2013...", "on 10 December 2026 gold fell 3.3%"), never as news.
+
+How to pick the 7 topics so they are still WATCHED (measured on the page, Windsor `instagram` connector):
+
+| average watch time | number of reels (to 18 Dec 2026) | median views |
 |---|---|---|
 | 12 s and over | 5 | 1,730 |
 | under 9 s | 6 | 232 |
 
-Correlation between average watch time and views: 0.71. Nothing else in the data comes close. Instagram shows the reel to more people
-only if the people who got it stayed.
-
-- The reels that held attention told the viewer about a RISK THEY FACE or SOMETHING ABOUT TO HAPPEN to them: "3 things to watch" (2,537 views),
-  a trap that squeezes anyone who sold (1,945), data due at 13:30 (1,730), a buyer that is still buying (1,639).
-- The reels that failed REPORTED SOMETHING THAT HAD ALREADY HAPPENED or described a data source: the ECB hiked (151 views), the dot plot (261),
-  a COT report (115), a past drawdown (203). All of them: zero or one share, at most two saves.
-- So apply this test to every topic BEFORE writing a word: can the opening line say what this costs the viewer, or what is coming at them?
-  If the only honest answer is "this happened", drop the topic. A past event may appear as the evidence INSIDE a reel whose subject is
-  what it means for the days ahead, never as the subject itself.
-- Prefer, in this order: the week's calendar (releases, meetings, expiries, thin-liquidity days), recurring traps and mistakes, mechanics the
-  viewer can act on. At most ONE "what just happened" reel in a batch of seven, and only if it changes what the viewer should do next.
-- A louder hook is not the fix for a weak subject: the 17 Dec reel had the most aggressive hook of the month and the worst retention of the
-  month (4.2 s). Spend the effort on choosing a subject that matters, then open on it plainly.
+Correlation between average watch time and views: 0.71. Instagram shows the reel to more people only if the people who got it stayed.
+- The two best-held reels of December were already lessons: "the first move after a Fed or CPI release often fades" (16.3 s) and
+  "I used to think central bank buying was a safety net under gold" (18.1 s). They told the viewer something they get wrong.
+- The textbook explainers failed: "why gold falls when rates rise" (6.1 s), "why a strong dollar weighs on gold" (5.9 s), and so did the
+  plain recaps (ECB hike 4.3 s, Fed hike 6.8 s, a COT report 6.8 s, a past drawdown 7.6 s).
+- So the test for every educational topic, BEFORE writing a word: can the opening line name a mistake the viewer makes, a belief that is
+  wrong, a cost they pay, or a pattern that will catch them again? Open on that, then use the history or the mechanism as the proof.
+  "Gold fell 15% in 2013" is a fact; "the mistake that kept people buying gold all the way down in 2013" is a reel.
+- Mix per batch of seven: about 3 traps and mistakes (leverage, stops on gaps, chasing the first move, ETF fees, coin premiums,
+  buying after a record...), about 2 history lessons (one past episode and what it teaches), about 2 mechanics told from the viewer's side
+  (real yields, the dollar, central bank buying, seasonality, how the price is set).
+- Never the same topic twice in four weeks; keep a list of the last four weeks' topics and check it.
+- A louder hook is not the fix for a weak subject: the 17 Dec reel had the most aggressive hook of the month and the worst retention (4.2 s).
 
 ### 1b. Writing them
-- Cover the 7 days starting the day after the batch is approved. Pick topics that stay true for the whole week: scheduled events in that window
-  (data releases, central bank meetings), fresh data (World Gold Council, CPI), and evergreen mechanics (real rates, dollar, liquidity).
-- Verify every number with a search; keep the source list per reel. Charts are schematic; only sourced numbers go on screen.
-- Script: plain English, 40-55 words, the FIRST words are the hook (they must stop the scroll), one idea per reel, end with a short "watch ..." line.
+- Cover the 7 days starting the day after the batch is approved; the topics are timeless, so the day only sets the publishing order.
+- Verify every number with a search; every number on screen is historical and carries its year or date. Keep the source list per reel.
+  Charts are schematic; only sourced numbers go on screen.
+- Script: plain English, 40-55 words, the FIRST words are the hook (they must stop the scroll), one idea per reel, end with a short line the
+  viewer can use ("check ...", "remember ...", "next time ..."), never a "watch tomorrow's ..." line.
 - Write `storyboards/<YYYY>-w<NN>/<date>-<slug>.json` exactly like `storyboards/2026-w51/*.json`:
   beats (say with *highlight* words, scene), ig_caption, sources, module.
 - IG caption style: lowercase, first person, short paragraphs, no bullets, no em dashes, no "Not X. Not Y. Just Z.", one real question at the end,
   then "nfa, just how i read it." Keep opinions mild and factual (it goes out under his name).
 - Caption SEO (Instagram search + Google index the caption): the FIRST LINE is the phrase people actually search for that topic
-  ("why does gold often fall when interest rates rise?", "goldman sachs gold forecast for 2027"), under 60 characters.
+  ("why does gold often fall when interest rates rise?", "what happened to gold in 2013?"), under 60 characters.
   Weave the topic keywords in naturally (gold price, interest rates, central banks, dollar index, pce inflation...), no stuffing.
   30-90 words before the hashtags. Exactly 5 hashtags (Instagram's hard cap), targeted to the topic (#gold #goldprice + 3 specific,
   e.g. #ecb #pce #dxy #xauusd #goldforecast), never the same 5 on every post.
