@@ -377,6 +377,7 @@ class Reel:
         for b in self.beats:
             z0, z1 = (1.0, 1.0) if b['scene'] == 'hook' else sorted([r.uniform(1.0, 1.05), r.uniform(1.0, 1.05)], reverse=r.random() < .5)
             self.cams.append((z0, z1, r.uniform(-6, 6), r.uniform(-6, 6), r.uniform(-6, 6), r.uniform(-6, 6), r.uniform(-.25, .25), r.uniform(-.25, .25)) if b['scene'] != 'hook' else (1, 1, 0, 0, 0, 0, 0, 0))
+        if sb.get('camera') == 'none': self.cams = [(1, 1, 0, 0, 0, 0, 0, 0)] * len(self.beats)    # RUNBOOK 3c: no camera, the elements do the moving
         self.seeds = [100 + 37 * i + r.randint(0, 30) for i in range(len(self.beats))]
 
     def scene_at(self, t): return max(0, bisect.bisect_right(self.cut, t) - 1)
