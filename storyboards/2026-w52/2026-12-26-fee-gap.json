@@ -1,0 +1,56 @@
+{
+ "id": "2026-12-26-fee-gap",
+ "publish": "2026-12-26T21:00:00+01:00",
+ "camera": "none",
+ "beats": [
+  {
+   "say": "Same gold, and one fund charges you four times more.",
+   "scene": "h_fee"
+  },
+  {
+   "say": "*GLD* costs *zero point four percent* a year.",
+   "scene": "fee1",
+   "enter": "wipe"
+  },
+  {
+   "say": "*GLDM,* from the same company, costs *zero point one.*",
+   "scene": "fee2",
+   "enter": "push"
+  },
+  {
+   "say": "On *ten thousand dollars,* that's *forty dollars* against *ten,* every year, whether gold rises or falls.",
+   "scene": "coins",
+   "enter": "wipe"
+  },
+  {
+   "say": "*Check* the *fee* before you buy.",
+   "scene": "f_label",
+   "enter": "push"
+  },
+  {
+   "say": "*Follow* The Gold Hedge | for *one gold read,* every day.",
+   "scene": "follow",
+   "enter": "wipe"
+  }
+ ],
+ "notes": [
+  "h_fee | movement: SAME GOLD and the 4x slab stamped at frame 0; two ingot outlines lift and drop, rock once; their price tags keep swinging after | light: the 4x THE FEE slab | camera: none | sound: stamp, two metal thuds a beat apart, tiny tag clinks",
+  "fee1 | movement: a receipt feeds out of a slot with ease, slows, and its end wobbles once | light: the 0.40% slab | camera: none | sound: a fast printer tick run that slows down, a coin clink when the slab lands",
+  "fee2 | movement: two bars grow, the short gold one overshoots and comes back | light: the short gold GLDM bar | camera: none | sound: pops as each bar starts, a coin clink at each end",
+  "coins | movement: coins drop onto two stacks at uneven delays, the last one wobbles | light: the $40 slab | camera: none | sound: coin clinks rising in pitch, one low clink on the right",
+  "f_label | movement: a fund-facts card is drawn, rows tick in, a gold swipe runs along the expense ratio row, the arrowhead overshoots and returns | light: the expense ratio row | camera: none | sound: pen scratch, taps per row, swipe, a coin clink",
+  "follow | movement: FOLLOW slab stamps, handle writes, seven ingots drop in turn | light: the FOLLOW slab | camera: none | sound: the shared sign-off set"
+ ],
+ "ig_caption": "cheapest gold etf: gld vs gldm fees\n\nboth hold physical gold and both come from state street. gld charges 0.40% a year, gldm charges 0.10%. on $10,000 that's about $40 a year against $10, whether the gold price goes up or down.\n\ngld trades far more, which matters if you're in and out. if you just hold, the expense ratio is the number i check first.\n\nwhich gold etf do you hold, and do you know its fee?\n\nnfa, just how i read it.\n\n#gold #goldetf #gld #gldm #investing",
+ "sources": [
+  "GLD expense ratio 0.40%, GLDM 0.10% (both State Street), IAU 0.25%: etf.com 'GLD vs GLDM vs IAU: Which Gold ETF Should You Actually Buy?' (17 Jun 2026); Motley Fool 'Gold ETFs: GLDM Offers Lower Costs' (24 Jan 2026)",
+  "$10,000 x 0.40% = $40 a year; $10,000 x 0.10% = $10 a year: arithmetic"
+ ],
+ "script": "Same gold, and one fund charges you four times more. GLD costs zero point four percent a year. GLDM, from the same company, costs zero point one. On ten thousand dollars, that's forty dollars against ten, every year, whether gold rises or falls. Check the fee before you buy. Follow The Gold Hedge for one gold read, every day.",
+ "module": [
+  "mods/kit.py",
+  "mods/hooks.py",
+  "mods/w52.py",
+  "mods/follow.py"
+ ]
+}

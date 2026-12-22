@@ -1,0 +1,63 @@
+{
+ "id": "2026-12-31-jobs-jan8",
+ "publish": "2026-12-31T21:00:00+01:00",
+ "camera": "none",
+ "beats": [
+  {
+   "say": "The first big number of twenty twenty-seven lands January eighth.",
+   "scene": "h_2027"
+  },
+  {
+   "say": "The *jobs report,* eight thirty New York.",
+   "scene": "flaps",
+   "enter": "wipe"
+  },
+  {
+   "say": "It's the *last one* before the Fed meets on *January twenty-seventh.*",
+   "scene": "timeline",
+   "enter": "push"
+  },
+  {
+   "say": "Unemployment is at *four percent.*",
+   "scene": "u4",
+   "enter": "wipe"
+  },
+  {
+   "say": "If it rises, hike bets can cool, and that gives gold *room.*",
+   "scene": "cool",
+   "enter": "push"
+  },
+  {
+   "say": "*Watch* the *unemployment rate.*",
+   "scene": "f_next",
+   "enter": "wipe"
+  },
+  {
+   "say": "*Follow* The Gold Hedge | for *one gold read,* every day.",
+   "scene": "follow",
+   "enter": "push"
+  }
+ ],
+ "notes": [
+  "h_2027 | movement: the words and 2026 stamped at frame 0; the last digit rolls up to 7, overshoots and settles; JAN 8 slams in when it is said | light: the JAN 8 slab | camera: none | sound: stamp, a run of counter ticks that slows, a clunk, a stamp",
+  "flaps | movement: split-flap tiles flip in one by one at uneven timing, each overshooting a little | light: the gold 8:30 ET tiles | camera: none | sound: a clack per tile at varied pitch",
+  "timeline | movement: a gold dot travels from Jan 8 to Jan 27, slowing as it arrives, overshoots and settles; the trail draws behind it | light: the gold dot | camera: none | sound: counter ticks that slow down, a small bell on arrival",
+  "u4 | movement: the rate counts up eased to 4.0%, the underline finishes after the number | light: the 4.0% slab | camera: none | sound: counter ticks slowing, a clunk",
+  "cool | movement: an arrow rises on the left; on the right the gold in the hike-bets thermometer drops and wobbles to rest | light: the gold level | camera: none | sound: a flick up, a cooling hiss, a soft tap",
+  "f_next | movement: the slab stamps; Nov 4.0% writes, the arrow draws with an overshooting head, the dashed box rattles through digits and lands on a question mark | light: the UNEMPLOYMENT RATE slab | camera: none | sound: stamp, fast counter ticks that slow, a pop",
+  "follow | movement: FOLLOW slab stamps, handle writes, seven ingots drop in turn | light: the FOLLOW slab | camera: none | sound: the shared sign-off set"
+ ],
+ "ig_caption": "december jobs report january 8: why gold cares\n\nthe first big us number of 2027 lands friday, january 8 at 8:30am new york time: the december jobs report. it's the last one before the fed meets on january 27.\n\nunemployment was 4.0% in november. if it rises, rate hike bets can cool, and that tends to give the gold price room. the unemployment rate is the line i'll read first.\n\nwhat's your guess for the unemployment rate?\n\nnfa, just how i read it.\n\n#gold #goldprice #jobsreport #nfp #fed",
+ "sources": [
+  "Employment Situation for December 2026: Fri 8 Jan 2027, 8:30 a.m. ET: BLS release schedule, January 2027 (bls.gov)",
+  "November 2026: payrolls -6,000, unemployment rate 4.0%, average hourly earnings +3.0% y/y: BLS Employment Situation, released 4 Dec 2026 (bls.gov)",
+  "Next FOMC decision Wed 27 Jan 2027: Federal Reserve FOMC calendar; Regards of Wallstreet (10 Dec 2026)"
+ ],
+ "script": "The first big number of twenty twenty-seven lands January eighth. The jobs report, eight thirty New York. It's the last one before the Fed meets on January twenty-seventh. Unemployment is at four percent. If it rises, hike bets can cool, and that gives gold room. Watch the unemployment rate. Follow The Gold Hedge for one gold read, every day.",
+ "module": [
+  "mods/kit.py",
+  "mods/hooks.py",
+  "mods/w52.py",
+  "mods/follow.py"
+ ]
+}

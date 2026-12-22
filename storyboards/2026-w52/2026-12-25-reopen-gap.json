@@ -1,0 +1,63 @@
+{
+ "id": "2026-12-25-reopen-gap",
+ "publish": "2026-12-25T21:00:00+01:00",
+ "camera": "none",
+ "beats": [
+  {
+   "say": "Your stop loss may not fill where you set it.",
+   "scene": "h_gap"
+  },
+  {
+   "say": "US gold futures closed *early* on *Christmas Eve.*",
+   "scene": "eve",
+   "enter": "wipe"
+  },
+  {
+   "say": "They reopen *Sunday, six PM* New York.",
+   "scene": "sign",
+   "enter": "push"
+  },
+  {
+   "say": "The news keeps coming while they're *shut.*",
+   "scene": "news",
+   "enter": "wipe"
+  },
+  {
+   "say": "If gold opens past your stop, you get the *next price,* not *yours.*",
+   "scene": "fill",
+   "enter": "push"
+  },
+  {
+   "say": "*Check* your stops before *Sunday night.*",
+   "scene": "f_check",
+   "enter": "wipe"
+  },
+  {
+   "say": "*Follow* The Gold Hedge | for *one gold read,* every day.",
+   "scene": "follow",
+   "enter": "push"
+  }
+ ],
+ "notes": [
+  "h_gap | movement: YOUR STOP stamped at frame 0; a price line eases in, the dot lifts, drops through the dashed stop line, which keeps rippling after it passes | light: the YOUR STOP slab | camera: none | sound: stamp, clock ticks under the line, a low twang on the stop line, thud + small clink on landing",
+  "eve | movement: clock hands sweep to 1:45 with ease, the minute hand overshoots and settles; the lost afternoon fills in last | light: the gold wedge from 1:45 to 5:00 | camera: none | sound: ticks while the hands move, a clunk when the wedge fills",
+  "sign | movement: a CLOSED sign pulls back, flips to OPEN, then swings on its nail and settles | light: the SUN 6 PM ET slab | camera: none | sound: paper flick on the flip, small clinks of the nail, slab swipe + thud",
+  "news | movement: headline sheets drop in one by one at different sizes, angles and delays and rock once; the padlock shackle lifts then snaps shut | light: the gold padlock | camera: none | sound: paper flicks at varied pitch, a lock clunk",
+  "fill | movement: the price jumps the closed gap along a dashed arc, passes the stop line (which ripples) and lands below it, specks settle | light: the NEXT PRICE slab | camera: none | sound: soft whoosh, twang at the stop line, thud on landing, swipe on the slab",
+  "f_check | movement: a box is drawn, a gold check lands in it and its tail finishes after; the moon rocks once | light: the gold check | camera: none | sound: pen scratch, check scratch, a small bell",
+  "follow | movement: FOLLOW slab stamps, handle writes, seven ingots drop in turn | light: the FOLLOW slab | camera: none | sound: the shared sign-off set"
+ ],
+ "ig_caption": "does gold trade on christmas day?\n\nno. us gold futures closed early on christmas eve and reopen sunday at 6pm new york time. the news doesn't stop while the market is shut.\n\nthat's the risk for a stop loss: if the gold price opens past your stop, it fills at the next available price, not the level you set. i check where mine sit before sunday night.\n\ndo you keep stops on over a long weekend?\n\nnfa, just how i read it.\n\n#gold #goldprice #xauusd #stoploss #tradingtips",
+ "sources": [
+  "CME gold futures: early close on Thu 24 Dec 2026 (settlement 12:30 ET), closed Fri 25 Dec, reopen Sun 27 Dec at 18:00 ET: MQL5 blog 'Gold Trading Hours at Christmas 2026 and New Year 2027' (mql5.com/en/blogs/post/785308); goldsilver.com holiday settlement note (16 Dec 2026)",
+  "No CME settlement prices on 25 Dec 2026: CME Group 'Christmas holiday settlement times 2026' (cmegroup.com)",
+  "A stop order becomes a market order when triggered, so it fills at the next available price on a gap: standard order mechanics"
+ ],
+ "script": "Your stop loss may not fill where you set it. US gold futures closed early on Christmas Eve. They reopen Sunday, six p.m. New York. The news keeps coming while they're shut. If gold opens past your stop, you get the next price, not yours. Check your stops before Sunday night. Follow The Gold Hedge for one gold read, every day.",
+ "module": [
+  "mods/kit.py",
+  "mods/hooks.py",
+  "mods/w52.py",
+  "mods/follow.py"
+ ]
+}

@@ -1,0 +1,57 @@
+{
+ "id": "2026-12-30-leverage",
+ "publish": "2026-12-30T21:00:00+01:00",
+ "camera": "none",
+ "beats": [
+  {
+   "say": "One bad day can wipe out a leveraged gold trade.",
+   "scene": "h_crack"
+  },
+  {
+   "say": "On *December tenth,* gold fell *three point three percent.*",
+   "scene": "drop33",
+   "enter": "wipe"
+  },
+  {
+   "say": "With *twenty to one* leverage, the most UK retail traders can use on gold, that's *sixty-six percent* of your money gone.",
+   "scene": "x20",
+   "enter": "push"
+  },
+  {
+   "say": "Holiday markets are *thin.*",
+   "scene": "ice",
+   "enter": "wipe"
+  },
+  {
+   "say": "*Size* the trade so one bad day *can't end it.*",
+   "scene": "f_ruler",
+   "enter": "push"
+  },
+  {
+   "say": "*Follow* The Gold Hedge | for *one gold read,* every day.",
+   "scene": "follow",
+   "enter": "wipe"
+  }
+ ],
+ "notes": [
+  "h_crack | movement: the words stamped at frame 0; a crack runs down the gold ingot, the two halves lean apart and rock to rest, chips settle | light: the gold ingot | camera: none | sound: stamp, a dry crack, a creak as the halves part",
+  "drop33 | movement: one down candle grows past its close and comes back, the wick finishes after the body; the number counts down eased | light: the -3.3% slab | camera: none | sound: a low creak while it grows, a thud at the close",
+  "x20 | movement: x20 stamps under 3.3%, the equals line is drawn, the gold in the money bar drains with a sloshing surface that settles | light: the gold in the money bar | camera: none | sound: stamp, a draining hiss, a small crack on 'gone'",
+  "ice | movement: a small black ingot settles on a thin ice line; cracks branch out from under it one after another, the last ones after it stops | light: the THIN slab | camera: none | sound: ice crackles at each branch, a low creak",
+  "f_ruler | movement: a big gold ingot pulls up a hair then shrinks to fit the marks on a ruler, the marks follow it in | light: the gold ingot | camera: none | sound: a creak, ruler ticks, a click on fit",
+  "follow | movement: FOLLOW slab stamps, handle writes, seven ingots drop in turn | light: the FOLLOW slab | camera: none | sound: the shared sign-off set"
+ ],
+ "ig_caption": "gold trading leverage: how much can you lose in a day?\n\non december 10 spot gold fell 3.3% in a single session. with 20:1 leverage, the maximum for retail gold cfds in the uk, that move takes 66% of the margin on the trade.\n\nholiday markets are thin, and thin markets can move further. i size a leveraged position so one bad day can't take it out.\n\nhow much leverage do you use on gold, if any?\n\nnfa, just how i read it.\n\n#gold #xauusd #goldtrading #leverage #riskmanagement",
+ "sources": [
+  "Spot gold fell 3.3% on 10 Dec 2026 to $3,709.57: Nation Thailand / Bloomberg 'Spot gold falls 3.3% on December 10 as US dollar strengthens'",
+  "UK retail CFD leverage limits 30:1 to 2:1; gold (XAUUSD) at 5% margin, i.e. 20:1: FCA PS19/18 and press release 'FCA confirms permanent restrictions on the sale of CFDs'; Interactive Brokers UK 'Overview of FCA CFD rules'",
+  "3.3% x 20 = 66% of the margin: arithmetic"
+ ],
+ "script": "One bad day can wipe out a leveraged gold trade. On December tenth, gold fell three point three percent. With twenty to one leverage, the most UK retail traders can use on gold, that's sixty-six percent of your money gone. Holiday markets are thin. Size the trade so one bad day can't end it. Follow The Gold Hedge for one gold read, every day.",
+ "module": [
+  "mods/kit.py",
+  "mods/hooks.py",
+  "mods/w52.py",
+  "mods/follow.py"
+ ]
+}

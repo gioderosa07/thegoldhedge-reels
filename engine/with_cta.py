@@ -1,9 +1,11 @@
 #!/usr/bin/env python3
 """Append the fixed follow sign-off clip to a reel voiceover (RUNBOOK 3b).
 
-    python3 engine/with_cta.py audio/<id>.mp3 <out>.wav
+    python3 engine/with_cta.py audio/<id>.mp3 <out>.wav [--words words.json]
 
 <out>.wav = voiceover + 0.55 s of silence + audio/cta-follow.mp3, with the clip's comma pause squeezed to ~0.16 s and the clip at -1.2 dB.
+--words (the ElevenLabs word timings of that take): where a sentence ends with almost no pause before the next one, a short silence is
+inserted at the quietest point between the two words, so the beat aligner cuts on sentence ends (it takes the longest pauses as sentence ends).
 Prints the voiceover length, so the last beat cut can be checked against it."""
 import os, re, subprocess, sys
 import numpy as np
@@ -25,6 +27,16 @@ def silences(path, d=.08):
 def main():
     vo_p, out = sys.argv[1:3]
     vo = load(vo_p); cta = load(CTA)
+    if '--words' in sys.argv:
+        import json
+        words = json.load(open(sys.argv[sys.argv.index('--words') + 1])); ins = []
+        for a, b in zip(words, words[1:]):
+            t = a['text']
+            if t[-1] in '.?!' and not re.search(r'(^|\.)[a-z]\.$', t.lower()) and b['start'] - a['end'] < .3:      # sentence end, not "p.m."
+                lo, hi = int((a['end'] - .06) * SR), int((b['start'] + .06) * SR); win = int(.02 * SR)
+                e = np.convolve(vo[lo:hi] ** 2, np.ones(win), 'same'); k = lo + int(np.argmin(e)); ins.append(k)
+        for k in sorted(ins, reverse=True): vo = np.concatenate([vo[:k], np.zeros(int(.26 * SR)), vo[k:]])
+        print(f'padded {len(ins)} sentence ends')
     # the comma pause = the first inner silence longer than 0.2 s that ends before the clip's last 0.5 s
     dur = len(cta) / SR; pause = next(((a, b) for a, b in silences(CTA) if b - a > .2 and a > .3 and b < dur - .3), None)
     if pause:

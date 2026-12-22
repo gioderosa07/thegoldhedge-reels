@@ -86,7 +86,10 @@ only if the people who got it stayed.
   Last beat of every storyboard: `{"say": "*Follow* The Gold Hedge | for *one gold read,* every day.", "scene": "follow", "enter": <the other one of wipe/push>}`;
   add `mods/follow.py` to `module`. `|` in `say` is an explicit caption break (the first caption is "Follow The Gold Hedge").
 - Voice: the spoken line is one fixed clip, `audio/cta-follow.mp3` (Will, eleven_v4), reused on every reel, so do not generate it again.
-  Build `<id>.wav` = reel voiceover + 0.55 s silence + the clip (squeeze its comma pause to ~0.16 s, gain -1.2 dB) and pass that to build.py.
+  Build `<id>.wav` = reel voiceover + 0.55 s silence + the clip (squeeze its comma pause to ~0.16 s, gain -1.2 dB) and pass that to build.py:
+  `python3 engine/with_cta.py audio/<id>.mp3 <id>.wav --words <id>.words.json` (words = the `words` list ElevenLabs returns for the take;
+  it inserts 0.26 s where a sentence ends with almost no pause, so the aligner cuts on sentence ends). Never write "p.m." in a `say`
+  (the aligner counts the dot as a sentence end): write "PM".
   Keep the comma pause short: a pause longer than a real sentence gap makes the beat aligner cut in the wrong place. After every build check
   that the last cut sits where the spoken CTA starts (voiceover length + 0.55 + 0.15 + 0.28 x number of original beats, about).
 - The closing scenes must not depend on the scene length D (a sign-off now follows them): use `dv(b, D)` from `mods/hooks.py`.
@@ -103,7 +106,7 @@ deciding the movement, the light and the sound BEFORE building does. So before w
 |---|---|
 | movement | what moves, how fast at the start and the end, what is the one thing that stays still |
 | light | which single thing is the brightest / most inked spot, so the eye knows where to go |
-| camera | in our case: none. The logo and the frame never move; do the work with the elements, not the camera |
+| camera | in our case: none. The logo and the frame never move; do the work with the elements, not the camera (storyboard `"camera": "none"` switches off the page drift in build.py) |
 | sound | which sound, on which frame, and how it changes from the one before (never the same sound pattern twice in a week) |
 
 Rules taken from it, with what they mean in our engine:

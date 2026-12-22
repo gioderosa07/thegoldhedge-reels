@@ -1,0 +1,63 @@
+{
+ "id": "2026-12-28-forced-buyers",
+ "publish": "2026-12-28T21:00:00+01:00",
+ "camera": "none",
+ "beats": [
+  {
+   "say": "In January, some funds have to buy gold, whatever the price.",
+   "scene": "h_forced"
+  },
+  {
+   "say": "Commodity index funds *rebalance* between *January eighth and fourteenth.*",
+   "scene": "jancal",
+   "enter": "wipe"
+  },
+  {
+   "say": "Gold sits *below its target weight,* so they *top it up.*",
+   "scene": "target",
+   "enter": "push"
+  },
+  {
+   "say": "Banks estimate *three to five billion dollars* of buying.",
+   "scene": "est",
+   "enter": "wipe"
+  },
+  {
+   "say": "It's on the calendar, so traders *see it coming.*",
+   "scene": "pinned",
+   "enter": "push"
+  },
+  {
+   "say": "*Watch* the *second week* of January.",
+   "scene": "f_weeks",
+   "enter": "wipe"
+  },
+  {
+   "say": "*Follow* The Gold Hedge | for *one gold read,* every day.",
+   "scene": "follow",
+   "enter": "push"
+  }
+ ],
+ "notes": [
+  "h_forced | movement: the words stamped at frame 0, the underline finishes after them; an empty dashed ingot fills with gold from the bottom, its surface sloshes and settles flat | light: the gold filling | camera: none | sound: stamp, a soft pour with bubbles, a plop when it settles",
+  "jancal | movement: January's numbers ink in with an uneven ripple; a gold swipe runs over 8-10 and carries on over 11-14 | light: the gold swipe over the 8th to the 14th | camera: none | sound: soft plops for the numbers, a swipe that continues",
+  "target | movement: the dashed target line is drawn, the gold level waits below it, then rises, overshoots the line a hair and settles | light: the gold level | camera: none | sound: bubbles, a rising pour, a plop on the settle",
+  "est | movement: three small ingots drop onto a 3-to-5 line at uneven times and rock; the slab lands last | light: the $3-5 BILLION slab | camera: none | sound: three plops at different pitch, swipe + thud",
+  "pinned | movement: a gold note swings in, the pin drops and the note rocks once; two eyes slide over to it and blink | light: the gold note | camera: none | sound: pin tap, a flick, a tiny blink tick",
+  "f_weeks | movement: four week blocks drop in, the second one dips then rises and turns gold | light: the gold second week | camera: none | sound: taps, a short rising pour, a plop",
+  "follow | movement: FOLLOW slab stamps, handle writes, seven ingots drop in turn | light: the FOLLOW slab | camera: none | sound: the shared sign-off set"
+ ],
+ "ig_caption": "gold index rebalancing january 2027\n\nbetween january 8 and 14 the big commodity indexes rebalance, and gold sits below its target weight. index funds have to top it up by rule, whatever the price. bank estimates range from about $3.3 billion (socgen) to about $5 billion (citi) of gold buying.\n\nit's on the calendar, so some traders position early. i'm watching the second week of january.\n\ndo you think scheduled buying is already in the price?\n\nnfa, just how i read it.\n\n#gold #goldprice #commodities #rebalancing #goldforecast",
+ "sources": [
+  "Rebalance window 8-14 Jan 2027 for the Bloomberg Commodity Index and S&P GSCI; estimates: Societe Generale ~$3.3bn net gold buying (12 Nov note), Goldman Sachs $3.8bn (19 Dec note), Citi ~$5bn: FinanceFeeds 'Gold Price: Index Funds Set to Buy $3.8B in January' (21 Dec 2026); BigGo Finance (13 Nov 2026)",
+  "BCOM 2027 target weight for gold 14.93% (2026: 14.90%); new weights take effect in the January 2027 roll: Bloomberg via PR Newswire 'Bloomberg Commodity Index 2027 Target Weights Announced'",
+  "Gold's weight needs to rise by about three points from current levels (SocGen): FinanceFeeds, as above"
+ ],
+ "script": "In January, some funds have to buy gold, whatever the price. Commodity index funds rebalance between January eighth and fourteenth. Gold sits below its target weight, so they top it up. Banks estimate three to five billion dollars of buying. It's on the calendar, so traders see it coming. Watch the second week of January. Follow The Gold Hedge for one gold read, every day.",
+ "module": [
+  "mods/kit.py",
+  "mods/hooks.py",
+  "mods/w52.py",
+  "mods/follow.py"
+ ]
+}

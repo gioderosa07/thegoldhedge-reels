@@ -1,0 +1,63 @@
+{
+ "id": "2026-12-27-three-dates",
+ "publish": "2026-12-27T21:00:00+01:00",
+ "camera": "none",
+ "beats": [
+  {
+   "say": "This week, three dates can move gold.",
+   "scene": "h_week"
+  },
+  {
+   "say": "*Monday,* London is shut, so there's *no gold auction* there.",
+   "scene": "gavel",
+   "enter": "wipe"
+  },
+  {
+   "say": "*Wednesday* at *two PM* New York, the *Fed's minutes.*",
+   "scene": "minutes",
+   "enter": "push"
+  },
+  {
+   "say": "*Thursday,* the *last session* of the year, before a day off.",
+   "scene": "tearoff",
+   "enter": "wipe"
+  },
+  {
+   "say": "Thin markets can move *further on less.*",
+   "scene": "feather",
+   "enter": "push"
+  },
+  {
+   "say": "*Watch Wednesday* most.",
+   "scene": "f_alarm",
+   "enter": "wipe"
+  },
+  {
+   "say": "*Follow* The Gold Hedge | for *one gold read,* every day.",
+   "scene": "follow",
+   "enter": "push"
+  }
+ ],
+ "notes": [
+  "h_week | movement: THIS WEEK and 3 DATES stamped at frame 0; five day boxes ink in left to right at uneven speed; three rings land on Mon, Wed, Thu, each a different size and tilt | light: the 3 DATES slab | camera: none | sound: stamp, paper flicks for the boxes, three marker scratches at different pitch",
+  "gavel | movement: the gavel lifts back as if to strike, holds, and an X is drawn through it | light: the NO AUCTION slab | camera: none | sound: a wood knock that never lands, two X scratches",
+  "minutes | movement: a notepad is drawn, its rings land one by one, three lines of writing run and the last stops short | light: the 2 PM ET slab | camera: none | sound: page flick, pen scratches, swipe + thud",
+  "tearoff | movement: the DEC 31 page lifts, tears and flies off to the right with a turn, uncovering JAN 1 | light: the LAST SESSION slab | camera: none | sound: tear, page flick, swipe",
+  "feather | movement: a gold feather drifts down swaying, lands on one pan, the beam tips far and settles with a wobble | light: the gold feather | camera: none | sound: a soft swipe while it falls, a tiny tap, a creak and a low thud as the beam tips",
+  "f_alarm | movement: an alarm clock is drawn, the hammer shakes and the bells ring with motion strokes that die away | light: the WEDNESDAY slab | camera: none | sound: an alarm bell, different from every other ending",
+  "follow | movement: FOLLOW slab stamps, handle writes, seven ingots drop in turn | light: the FOLLOW slab | camera: none | sound: the shared sign-off set"
+ ],
+ "ig_caption": "gold this week: 3 dates to watch\n\nmonday london is closed for boxing day, so there's no lbma gold auction. wednesday at 2pm new york the fed releases the minutes of its december meeting. thursday is the last session of 2026, and markets shut for new year's day.\n\nholiday volume is thin, so a small order can move the gold price further than usual. wednesday is the one i'm watching.\n\nwhich of the three are you watching?\n\nnfa, just how i read it.\n\n#gold #goldprice #fomc #fedminutes #xauusd",
+ "sources": [
+  "Mon 28 Dec 2026 UK Boxing Day (observed): no LBMA gold price published: ICE Benchmark Administration Gold Holiday Calendar 2026; goldsilver.com holiday note",
+  "FOMC minutes of the 8-9 Dec meeting on Wed 30 Dec 2026 at 2:00 p.m. ET: Federal Reserve 'December 2026' calendar (federalreserve.gov)",
+  "Thu 31 Dec 2026 last session of the year; CME gold closed Fri 1 Jan 2027, reopens Sun 3 Jan 18:00 ET: MQL5 holiday schedule post; ICE calendar marks 31 Dec as a partial day"
+ ],
+ "script": "This week, three dates can move gold. Monday, London is shut, so there's no gold auction there. Wednesday at two p.m. New York, the Fed's minutes. Thursday, the last session of the year, before a day off. Thin markets can move further on less. Watch Wednesday most. Follow The Gold Hedge for one gold read, every day.",
+ "module": [
+  "mods/kit.py",
+  "mods/hooks.py",
+  "mods/w52.py",
+  "mods/follow.py"
+ ]
+}

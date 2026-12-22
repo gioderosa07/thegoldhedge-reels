@@ -1,0 +1,63 @@
+{
+ "id": "2026-12-29-minutes-tomorrow",
+ "publish": "2026-12-29T21:00:00+01:00",
+ "camera": "none",
+ "beats": [
+  {
+   "say": "Tomorrow, gold gets to read the Fed's notes.",
+   "scene": "h_notes"
+  },
+  {
+   "say": "The *minutes* of the December meeting land at *two PM* New York.",
+   "scene": "stamp2",
+   "enter": "wipe"
+  },
+  {
+   "say": "Markets put the odds of another hike on *January twenty-seventh* near *eighty percent.*",
+   "scene": "odds80",
+   "enter": "push"
+  },
+  {
+   "say": "The minutes can push that *up* or *down.*",
+   "scene": "updown",
+   "enter": "wipe"
+  },
+  {
+   "say": "Higher odds tend to *weigh on gold.*",
+   "scene": "weight",
+   "enter": "push"
+  },
+  {
+   "say": "*Watch* how many officials wanted *more hikes.*",
+   "scene": "f_tally",
+   "enter": "wipe"
+  },
+  {
+   "say": "*Follow* The Gold Hedge | for *one gold read,* every day.",
+   "scene": "follow",
+   "enter": "push"
+  }
+ ],
+ "notes": [
+  "h_notes | movement: the words stamped at frame 0; a notebook cover lifts a hair, flips open and bounces once, then lines of writing run | light: THE FED'S NOTES slab | camera: none | sound: stamp, a page flip, pen scratches",
+  "stamp2 | movement: the minutes sheet slides up and settles with a small tilt; the 2 PM ET stamp slams onto it, throwing ink specks | light: the 2 PM ET stamp | camera: none | sound: paper slide, rubber-stamp thud, specks ticking",
+  "odds80 | movement: a ring fills to 82 and comes back to 80 while the number counts up eased | light: the gold arc | camera: none | sound: marker scratch, counter ticks slowing down, a thud at 80",
+  "updown | movement: the 80% slab nudges up, then down, then settles; the two arrows draw with overshooting heads | light: the 80% slab | camera: none | sound: two flicks, up and down, a tap",
+  "weight | movement: the weight lifts a hair, drops, the gold ingot squashes, specks fly, the weight bounces once | light: the gold ingot | camera: none | sound: a heavy clank and a low thud, specks",
+  "f_tally | movement: tally marks are struck in groups at uneven speed, each a little different; the last group stops at a question mark | light: the MORE HIKES slab | camera: none | sound: short pen strikes at varied pitch, swipe + stamp",
+  "follow | movement: FOLLOW slab stamps, handle writes, seven ingots drop in turn | light: the FOLLOW slab | camera: none | sound: the shared sign-off set"
+ ],
+ "ig_caption": "fed minutes december 2026: what gold traders watch\n\nthe fed releases the minutes of its december 8-9 meeting tomorrow at 2pm new york time. markets price roughly an 80% chance of another rate hike on january 27, per cme fedwatch.\n\nthe minutes can move those odds. higher odds of a hike usually weigh on the gold price, lower odds give it room. i'll be counting how many officials wanted more hikes.\n\nare you trading the minutes or waiting for january?\n\nnfa, just how i read it.\n\n#gold #goldprice #fomc #fedminutes #interestrates",
+ "sources": [
+  "FOMC minutes of the 8-9 Dec 2026 meeting: Wed 30 Dec, 2:00 p.m. ET: Federal Reserve 'December 2026' calendar (federalreserve.gov)",
+  "CME FedWatch 80.4% probability of a 25 bp hike at the 27 Jan 2027 meeting (17 Dec 2026); Kalshi and Polymarket 82.5%: MarketIntelLabs 'Will the Fed hike in January 2027?' (17 Dec 2026)",
+  "Dec 9 decision: +25 bp to 4.00-4.25%, 12-0 vote; dot plot median end-2027 at 4.6%: Regards of Wallstreet 'FOMC Minutes December 30, 2026' (10 Dec 2026)"
+ ],
+ "script": "Tomorrow, gold gets to read the Fed's notes. The minutes of the December meeting land at two p.m. New York. Markets put the odds of another hike on January twenty-seventh near eighty percent. The minutes can push that up or down. Higher odds tend to weigh on gold. Watch how many officials wanted more hikes. Follow The Gold Hedge for one gold read, every day.",
+ "module": [
+  "mods/kit.py",
+  "mods/hooks.py",
+  "mods/w52.py",
+  "mods/follow.py"
+ ]
+}
