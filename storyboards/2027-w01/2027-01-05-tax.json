@@ -1,0 +1,69 @@
+{
+ "id": "2027-01-05-tax",
+ "publish": "2027-01-05T21:00:00+01:00",
+ "camera": "none",
+ "beats": [
+  {
+   "say": "Gold can be taxed more than your stocks.",
+   "scene": "h_snip",
+   "marks": {
+    "more": 1.28
+   }
+  },
+  {
+   "say": "In the US, the IRS treats gold, and many funds that hold it, as *collectibles.*",
+   "scene": "shelf",
+   "marks": {
+    "irs": 1.12,
+    "gold": 2.059,
+    "funds": 3.12,
+    "collectibles": 4.4
+   },
+   "enter": "wipe"
+  },
+  {
+   "say": "Keep it over a year and the top rate on your profit is *twenty-eight percent.* For stocks, it's *twenty.*",
+   "scene": "rates",
+   "marks": {
+    "top": 1.36,
+    "twenty-eight": 2.8,
+    "stocks": 4.447,
+    "twenty": 5.487
+   },
+   "enter": "push"
+  },
+  {
+   "say": "*Check the tax* before you choose how to own gold.",
+   "scene": "post",
+   "marks": {
+    "tax": 0.44,
+    "choose": 1.48,
+    "own": 2.04
+   },
+   "enter": "wipe"
+  },
+  {
+   "say": "*Follow* The Gold Hedge | for *one gold read,* every day.",
+   "scene": "follow",
+   "enter": "push"
+  }
+ ],
+ "notes": [
+  "h_snip | movement: scissors open wide, snip twice down the ingot, the cut piece tips away | light: the gold ingot | camera: none | sound: two stamps, two blade snips, a metal fall",
+  "shelf | movement: gold drops onto a shelf between a painting and a vase, a fund paper follows, a stamp slams above | light: the gold ingot | camera: none | sound: wooden knocks, a page, a rubber stamp",
+  "rates | movement: the gold column grows past 28 and settles, then the lower stocks column | light: the gold column | camera: none | sound: counting ticks, a thud, a lower second set",
+  "post | movement: a signpost goes up, three boards swing on, a tag drops and swings on its string | light: the gold tag | camera: none | sound: three different wood knocks, a string creak, a soft tone",
+  "follow | movement: FOLLOW slab stamps, handle writes, seven ingots drop in turn | light: the FOLLOW slab | camera: none | sound: the shared sign-off set"
+ ],
+ "ig_caption": "is gold taxed more than stocks?\n\nin the us it can be. the irs treats physical gold, and many funds that hold it, as collectibles: long-term gains are taxed at up to 28%, against a 20% top rate for stocks.\n\nrules differ outside the us and your own rate depends on your income, so i'd check before choosing how to own gold.\n\ndid you know about this rule?\n\nnfa, just how i read it.\n\n#gold #goldprice #goldetf #capitalgains #taxes",
+ "sources": [
+  "long-term gains on physical gold and bullion-backed funds are taxed as collectibles, at up to 28%, against 0/15/20% for stocks (Kiplinger, \"How collectibles are taxed\"; CBS News, \"How much tax do I pay if I sell gold?\")"
+ ],
+ "script": "Gold can be taxed more than your stocks. In the US, the IRS treats gold, and many funds that hold it, as collectibles. Keep it over a year and the top rate on your profit is twenty-eight percent. For stocks, it's twenty. Check the tax before you choose how to own gold. Follow The Gold Hedge for one gold read, every day.",
+ "module": [
+  "mods/kit.py",
+  "mods/hooks.py",
+  "mods/w01.py",
+  "mods/follow.py"
+ ]
+}

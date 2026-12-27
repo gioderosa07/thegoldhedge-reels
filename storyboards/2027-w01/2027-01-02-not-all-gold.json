@@ -1,0 +1,78 @@
+{
+ "id": "2027-01-02-not-all-gold",
+ "publish": "2027-01-02T21:00:00+01:00",
+ "camera": "none",
+ "beats": [
+  {
+   "say": "Your gold ring isn't all gold.",
+   "scene": "h_ring",
+   "marks": {
+    "all": 1.275
+   }
+  },
+  {
+   "say": "*Fourteen* karat is just *fifty-eight percent* gold. *Nine* karat is under *forty.*",
+   "scene": "beaker",
+   "marks": {
+    "fifty-eight": 1.508,
+    "nine": 3.373,
+    "forty": 4.573
+   },
+   "enter": "push"
+  },
+  {
+   "say": "When you sell, buyers pay for the *gold inside,* not the design.",
+   "scene": "scale",
+   "marks": {
+    "sell": 0.32,
+    "gold": 1.84,
+    "design": 3.64
+   },
+   "enter": "wipe"
+  },
+  {
+   "say": "And usually *less* than its full value.",
+   "scene": "offer",
+   "marks": {
+    "less": 0.72,
+    "full": 1.36
+   },
+   "enter": "push"
+  },
+  {
+   "say": "*Read the stamp,* weigh it, and *do the math* first.",
+   "scene": "math",
+   "marks": {
+    "stamp": 0.32,
+    "weigh": 1.04,
+    "math": 2.32
+   },
+   "enter": "wipe"
+  },
+  {
+   "say": "*Follow* The Gold Hedge | for *one gold read,* every day.",
+   "scene": "follow",
+   "enter": "push"
+  }
+ ],
+ "notes": [
+  "h_ring | movement: gold runs round the ring and stops at 58 percent with a small bounce, the rest is hatched in | light: the gold part of the ring | camera: none | sound: two stamps, liquid pour, a high ting, short scratches",
+  "beaker | movement: gold rises in the tube and sloshes, then drains when nine karat is said, the labels flip | light: the gold level | camera: none | sound: pour, plop, a descending drain, two flicks",
+  "scale | movement: the ring falls on the scale, the pan dips and springs, the needle overshoots; design is struck out | light: the GOLD INSIDE slab | camera: none | sound: thud, spring boing, needle ticks, a scratch",
+  "offer | movement: the full bar is drawn, the offer bar pulls back then grows and stops short, the gap is bracketed | light: the gold offer bar | camera: none | sound: two marker pulls of different pitch, a low tap",
+  "math | movement: a magnifier slides in over the stamp, a small scale drops, the formula writes itself | light: the gold disc in the magnifier | camera: none | sound: glass ting, a thud, pen scratches, a chime",
+  "follow | movement: FOLLOW slab stamps, handle writes, seven ingots drop in turn | light: the FOLLOW slab | camera: none | sound: the shared sign-off set"
+ ],
+ "ig_caption": "how much gold is in a 14k ring?\n\n14 karat is 58.3% gold and 9 karat is 37.5%. the rest is other metals.\n\nwhen you sell, buyers usually pay for the gold inside, not the design, and below its full value. so i'd weigh it and read the stamp (585 means 14k, 375 means 9k) before walking into a shop.\n\nwhat karat is the gold you own?\n\nnfa, just how i read it.\n\n#gold #goldprice #goldjewelry #14kgold #sellgold",
+ "sources": [
+  "14 carat is 58.3% gold, 9 carat 37.5%, 18 carat 75% (Royal Mint, \"Metal fineness explained\"; World Gold Council, \"About gold jewellery\")",
+  "buyers pay for the recoverable gold and offer a share of melt value (APMEX, \"How to sell junk gold\" and \"How to sell a gold necklace\")"
+ ],
+ "script": "Your gold ring isn't all gold. Fourteen karat is just fifty-eight percent gold. Nine karat is under forty. When you sell, buyers pay for the gold inside, not the design. And usually less than its full value. Read the stamp, weigh it, and do the math first. Follow The Gold Hedge for one gold read, every day.",
+ "module": [
+  "mods/kit.py",
+  "mods/hooks.py",
+  "mods/w01.py",
+  "mods/follow.py"
+ ]
+}

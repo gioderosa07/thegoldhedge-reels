@@ -1,0 +1,79 @@
+{
+ "id": "2027-01-01-hand-it-in",
+ "publish": "2027-01-01T21:00:00+01:00",
+ "camera": "none",
+ "beats": [
+  {
+   "say": "Think nobody can take your gold?",
+   "scene": "h_take",
+   "marks": {
+    "take": 0.88,
+    "gold": 1.4
+   }
+  },
+  {
+   "say": "In *nineteen thirty-three,* Americans had to *hand most of it in.*",
+   "scene": "handin",
+   "marks": {
+    "nineteen": 0.154,
+    "hand": 2.394
+   },
+   "enter": "wipe"
+  },
+  {
+   "say": "The government paid *twenty dollars sixty-seven* an ounce.",
+   "scene": "paid",
+   "marks": {
+    "government": 0.111,
+    "twenty": 0.831,
+    "ounce": 2.711
+   },
+   "enter": "push"
+  },
+  {
+   "say": "Ten months later, the official price was *thirty-five.*",
+   "scene": "jump",
+   "marks": {
+    "official": 1.192,
+    "thirty-five": 2.192
+   },
+   "enter": "wipe"
+  },
+  {
+   "say": "Owning gold stayed restricted until *nineteen seventy-four.* Remember: *the rules can change.*",
+   "scene": "lock",
+   "marks": {
+    "restricted": 1.225,
+    "nineteen": 1.945,
+    "remember": 3.88
+   },
+   "enter": "push"
+  },
+  {
+   "say": "*Follow* The Gold Hedge | for *one gold read,* every day.",
+   "scene": "follow",
+   "enter": "wipe"
+  }
+ ],
+ "notes": [
+  "h_take | movement: a claw lowers, pulls back a hair, grips the ingot and lifts it, the ingot sways and settles | light: the gold ingot | camera: none | sound: two stamps, ratchet ticks, a metal clank, a creak on the lift",
+  "handin | movement: 1933 stamps; coins hop and drop one by one into a slot, the box nudges under each | light: the falling gold coins | camera: none | sound: stamp, coin clinks of different pitch, a wooden knock per coin",
+  "paid | movement: a receipt drops and swings to rest, the price lands on its slab, PAID is stamped at an angle | light: the price slab | camera: none | sound: paper page, a tick per line, a heavy rubber stamp",
+  "jump | movement: two columns; the second dips first then shoots up and overshoots, the number rides on top | light: the gold column | camera: none | sound: marker strokes, a rising pour, a chime at the top",
+  "lock | movement: hatching runs along the timeline, the padlock shakes then its shackle springs open, the line is underlined | light: the gold padlock | camera: none | sound: scratches, a lock click and clank, a soft tone",
+  "follow | movement: FOLLOW slab stamps, handle writes, seven ingots drop in turn | light: the FOLLOW slab | camera: none | sound: the shared sign-off set"
+ ],
+ "ig_caption": "when was it illegal to own gold in the us?\n\nin 1933 roosevelt ordered americans to hand in most of their gold for $20.67 an ounce. ten months later the official price was $35. free ownership only came back at the end of 1974.\n\nto me it's a reminder that the rules on what you can own can change fast.\n\ndid you know this happened?\n\nnfa, just how i read it.\n\n#gold #goldprice #goldhistory #economichistory #investing",
+ "sources": [
+  "Executive Order 6102, 5 April 1933: gold to be delivered by 1 May 1933 at $20.67 an ounce, small coin holdings exempt (The American Presidency Project; Wikipedia \"Executive Order 6102\")",
+  "Proclamation 2072, 31 January 1934: official gold price fixed at $35 (Federal Reserve History, \"Gold Reserve Act of 1934\")",
+  "private ownership of gold legal again from 31 December 1974 (Wikipedia \"Executive Order 6102\")"
+ ],
+ "script": "Think nobody can take your gold? In nineteen thirty-three, Americans had to hand most of it in. The government paid twenty dollars sixty-seven an ounce. Ten months later, the official price was thirty-five. Owning gold stayed restricted until nineteen seventy-four. Remember: the rules can change. Follow The Gold Hedge for one gold read, every day.",
+ "module": [
+  "mods/kit.py",
+  "mods/hooks.py",
+  "mods/w01.py",
+  "mods/follow.py"
+ ]
+}

@@ -1,0 +1,80 @@
+{
+ "id": "2027-01-07-crash2008",
+ "publish": "2027-01-07T21:00:00+01:00",
+ "camera": "none",
+ "beats": [
+  {
+   "say": "Gold won't always save you in a crash.",
+   "scene": "h_umbrella",
+   "marks": {
+    "always": 0.8,
+    "crash": 1.84
+   }
+  },
+  {
+   "say": "In *two thousand eight,* it fell almost *thirty percent,* March to October.",
+   "scene": "fall08",
+   "marks": {
+    "fell": 1.28,
+    "thirty": 2.041,
+    "march": 3.24
+   },
+   "enter": "wipe"
+  },
+  {
+   "say": "Banks were failing, and people sold *gold* to get *cash.*",
+   "scene": "cash",
+   "marks": {
+    "failing": 0.568,
+    "sold": 1.768,
+    "cash": 2.808
+   },
+   "enter": "push"
+  },
+  {
+   "say": "It was back at a *record* within a year.",
+   "scene": "record",
+   "marks": {
+    "back": 0.44,
+    "record": 1.0
+   },
+   "enter": "wipe"
+  },
+  {
+   "say": "*Keep some cash aside,* so a panic never forces you to sell.",
+   "scene": "aside",
+   "marks": {
+    "cash": 0.44,
+    "panic": 1.6,
+    "sell": 3.2
+   },
+   "enter": "push"
+  },
+  {
+   "say": "*Follow* The Gold Hedge | for *one gold read,* every day.",
+   "scene": "follow",
+   "enter": "wipe"
+  }
+ ],
+ "notes": [
+  "h_umbrella | movement: rain falls on a gold umbrella, it dips, then a gust flips it inside out and it shudders | light: the gold umbrella | camera: none | sound: two stamps, rain, a gust, a snap",
+  "fall08 | movement: the line drops in two jerks from the March dot to the October dot, the number lands | light: the percent slab | camera: none | sound: falling scratches, two thuds, a stamp",
+  "cash | movement: a crack runs down the bank, the gold ingot slides off and turns into fluttering notes | light: the gold ingot | camera: none | sound: a dry crack, a slide, paper flutters",
+  "record | movement: the line climbs from the low through the old high, a dot pops where it crosses | light: the NEW RECORD slab | camera: none | sound: a long climbing pour, a pop, a chime",
+  "aside | movement: notes slide into a box one by one, the ingot stays put on the shelf, its tag swings | light: the gold ingot | camera: none | sound: paper flicks, a soft lid thud, a warm chime",
+  "follow | movement: FOLLOW slab stamps, handle writes, seven ingots drop in turn | light: the FOLLOW slab | camera: none | sound: the shared sign-off set"
+ ],
+ "ig_caption": "does gold go up in a market crash?\n\nnot always. in 2008 it fell from $1,011 in march to $712 in october, about 30%, as banks failed and people raised cash. it was back at a record within a year.\n\ni think of gold as insurance that can dip at the worst moment, so i wouldn't count on it for money i might need fast.\n\nwhere do you keep your emergency money?\n\nnfa, just how i read it.\n\n#gold #goldprice #safehaven #financialcrisis #recession",
+ "sources": [
+  "LBMA prices: $1,011.25 (17 March 2008) to $712.50 (24 October 2008) (FXStreet, \"Gold fell 34% in 2008\"; SEC free-writing prospectus, gold annual low $712.50 on 24 October 2008)",
+  "gold passed its March 2008 record again on 6 October 2009 (NBC News, \"Gold surges to record high, trades above $1,040\")",
+  "investors sold gold to raise cash in the 2008 liquidity squeeze (Bullion Exchanges, \"Gold 2008 crisis explained\")"
+ ],
+ "script": "Gold won't always save you in a crash. In two thousand eight, it fell almost thirty percent, March to October. Banks were failing, and people sold gold to get cash. It was back at a record within a year. Keep some cash aside, so a panic never forces you to sell. Follow The Gold Hedge for one gold read, every day.",
+ "module": [
+  "mods/kit.py",
+  "mods/hooks.py",
+  "mods/w01.py",
+  "mods/follow.py"
+ ]
+}

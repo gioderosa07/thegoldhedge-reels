@@ -1,0 +1,79 @@
+{
+ "id": "2027-01-04-miners",
+ "publish": "2027-01-04T21:00:00+01:00",
+ "camera": "none",
+ "beats": [
+  {
+   "say": "Gold miners are not gold.",
+   "scene": "h_neq",
+   "marks": {
+    "not": 1.12
+   }
+  },
+  {
+   "say": "In the five years to gold's twenty eleven peak, a gold fund rose *one hundred eighty-three percent.* A miners fund rose *seventy-six.*",
+   "scene": "rise",
+   "marks": {
+    "gold": 2.805,
+    "one": 3.845,
+    "miners": 6.089,
+    "seventy-six": 7.289
+   },
+   "enter": "push"
+  },
+  {
+   "say": "Over the next four years, the gold fund lost *forty-three percent.* The miners lost *seventy-seven.*",
+   "scene": "drop",
+   "marks": {
+    "forty-three": 2.56,
+    "miners": 4.223,
+    "seventy-seven": 5.183
+   },
+   "enter": "wipe"
+  },
+  {
+   "say": "Miners carry *costs, debt,* and *company risk.*",
+   "scene": "weights",
+   "marks": {
+    "costs": 0.72,
+    "debt": 1.6,
+    "company": 2.32
+   },
+   "enter": "push"
+  },
+  {
+   "say": "*Know* which one you own.",
+   "scene": "pointer",
+   "marks": {
+    "which": 0.24,
+    "own": 0.88
+   },
+   "enter": "wipe"
+  },
+  {
+   "say": "*Follow* The Gold Hedge | for *one gold read,* every day.",
+   "scene": "follow",
+   "enter": "push"
+  }
+ ],
+ "notes": [
+  "h_neq | movement: the pickaxe winds back and strikes the rock twice, chips fly, the not-equal sign stamps | light: the gold ingot | camera: none | sound: two stamps, pick on rock cracks, a ring of metal",
+  "rise | movement: two lines climb from the same point, gold pulls far ahead, the numbers land at each end | light: the gold line | camera: none | sound: two marker climbs, dots pop, a chime on the gold one",
+  "drop | movement: from a new start both lines fall, the miners one keeps going after the gold one stops | light: the gold line | camera: none | sound: falling marker strokes, a thud, a deeper thud",
+  "weights | movement: three weights hook on one by one under the nugget, the spring stretches and bounces each time | light: the gold nugget | camera: none | sound: metal clank and spring per weight, each lower",
+  "pointer | movement: a needle swings between gold and miners, slows like a pendulum and stops in the middle, a question mark lands | light: the gold ingot | camera: none | sound: wooden pendulum ticks slowing, a pop",
+  "follow | movement: FOLLOW slab stamps, handle writes, seven ingots drop in turn | light: the FOLLOW slab | camera: none | sound: the shared sign-off set"
+ ],
+ "ig_caption": "gold miners vs gold: are they the same?\n\nno. in the five years to august 2011 the gld gold fund rose 183% while the gdx miners fund rose 76%. over the next four years gld lost 43% and gdx lost 77%.\n\nminers carry costs, debt and management that metal doesn't. in other stretches they've beaten gold by a lot, so i treat them as stocks, not as gold.\n\ndo you hold miners, metal, or both?\n\nnfa, just how i read it.\n\n#gold #goldprice #goldminers #gdx #goldstocks",
+ "sources": [
+  "five years to August 2011: GLD +183%, GDX +76%; the next four years: GLD -43%, GDX -77% (etf.com, \"Massacre In Gold Miner ETFs Reaches New Climax\")",
+  "from the 2015 low GDX rose about twice as much as gold (Finimize, \"Miners might be the altcoins of the gold market\")"
+ ],
+ "script": "Gold miners are not gold. In the five years to gold's twenty eleven peak, a gold fund rose one hundred eighty-three percent. A miners fund rose seventy-six. Over the next four years, the gold fund lost forty-three percent. The miners lost seventy-seven. Miners carry costs, debt, and company risk. Know which one you own. Follow The Gold Hedge for one gold read, every day.",
+ "module": [
+  "mods/kit.py",
+  "mods/hooks.py",
+  "mods/w01.py",
+  "mods/follow.py"
+ ]
+}

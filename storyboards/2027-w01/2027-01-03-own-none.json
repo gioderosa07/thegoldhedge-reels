@@ -1,0 +1,78 @@
+{
+ "id": "2027-01-03-own-none",
+ "publish": "2027-01-03T21:00:00+01:00",
+ "camera": "none",
+ "beats": [
+  {
+   "say": "You can trade gold for years and never own a gram.",
+   "scene": "h_safe",
+   "marks": {
+    "never": 2.08
+   }
+  },
+  {
+   "say": "With a *CFD,* you hold a *contract* with your broker, *not metal.*",
+   "scene": "contract",
+   "marks": {
+    "cfd": 0.24,
+    "contract": 1.52,
+    "broker": 2.4,
+    "metal": 3.356
+   },
+   "enter": "wipe"
+  },
+  {
+   "say": "Keep it open overnight and you'll usually pay a *fee. Every night.*",
+   "scene": "nights",
+   "marks": {
+    "overnight": 0.64,
+    "fee": 2.48,
+    "every": 3.255
+   },
+   "enter": "push"
+  },
+  {
+   "say": "The longer you hold, the more it *adds up.*",
+   "scene": "stairs",
+   "marks": {
+    "longer": 0.159,
+    "adds": 1.599
+   },
+   "enter": "wipe"
+  },
+  {
+   "say": "*Check* your broker's *overnight rate* first.",
+   "scene": "search",
+   "marks": {
+    "check": 0.0,
+    "overnight": 0.96
+   },
+   "enter": "push"
+  },
+  {
+   "say": "*Follow* The Gold Hedge | for *one gold read,* every day.",
+   "scene": "follow",
+   "enter": "wipe"
+  }
+ ],
+ "notes": [
+  "h_safe | movement: the safe door pulls in a touch and swings open, 0 g stamps inside | light: the 0 g slab | camera: none | sound: two stamps, a heavy creak, a clank, a dry stamp",
+  "contract | movement: the sheet drops and settles, two signatures scribble, the little ingot gets crossed out | light: the CFD slab | camera: none | sound: page, pen scratches, an X stroke",
+  "nights | movement: moons pop up one per night, a coin drops into the jar for each | light: the coins in the jar | camera: none | sound: soft tick per moon, coin into glass, rising pitch",
+  "stairs | movement: blocks grow one after another with a little overshoot, the last one turns gold | light: the tallest block | camera: none | sound: wooden knocks climbing in pitch, a thud",
+  "search | movement: a search box draws, the query types letter by letter, the button is pressed | light: the gold button | camera: none | sound: key clicks, a button pop, a soft chime",
+  "follow | movement: FOLLOW slab stamps, handle writes, seven ingots drop in turn | light: the FOLLOW slab | camera: none | sound: the shared sign-off set"
+ ],
+ "ig_caption": "gold cfd vs owning gold: what's the difference?\n\na gold cfd is a contract with a broker on the price. no metal is yours. hold it past the daily cut-off and there's usually a financing charge (shorts can sometimes receive one).\n\nfor a quick trade i can live with that. for months, i'd add up the cost first.\n\ndo you trade gold or own it?\n\nnfa, just how i read it.\n\n#gold #goldprice #goldcfd #xauusd #goldtrading",
+ "sources": [
+  "a gold CFD gives price exposure without owning the metal (Interactive Brokers, \"Metals CFDs - Facts and Q&A\")",
+  "positions held past the daily cut-off carry a financing charge or credit (OANDA, \"Financing fees\"; IG, \"Overnight funding\")"
+ ],
+ "script": "You can trade gold for years and never own a gram. With a CFD, you hold a contract with your broker, not metal. Keep it open overnight and you'll usually pay a fee. Every night. The longer you hold, the more it adds up. Check your broker's overnight rate first. Follow The Gold Hedge for one gold read, every day.",
+ "module": [
+  "mods/kit.py",
+  "mods/hooks.py",
+  "mods/w01.py",
+  "mods/follow.py"
+ ]
+}

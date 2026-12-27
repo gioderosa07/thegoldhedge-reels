@@ -1,0 +1,78 @@
+{
+ "id": "2027-01-06-coin",
+ "publish": "2027-01-06T21:00:00+01:00",
+ "camera": "none",
+ "beats": [
+  {
+   "say": "You're behind the moment you buy a gold coin.",
+   "scene": "h_roll",
+   "marks": {
+    "behind": 0.28,
+    "buy": 1.36,
+    "coin": 1.92
+   }
+  },
+  {
+   "say": "You pay *more* than the gold inside is worth.",
+   "scene": "stack4",
+   "marks": {
+    "more": 0.398,
+    "gold": 0.958
+   },
+   "enter": "push"
+  },
+  {
+   "say": "Sell it back, and dealers often pay a little *under.*",
+   "scene": "sellback",
+   "marks": {
+    "dealers": 0.96,
+    "under": 2.32
+   },
+   "enter": "wipe"
+  },
+  {
+   "say": "That round trip can easily cost *five percent* or more. *Small coins* carry an even bigger markup.",
+   "scene": "loop",
+   "marks": {
+    "five": 1.92,
+    "small": 3.87
+   },
+   "enter": "push"
+  },
+  {
+   "say": "*Ask both prices* before you buy.",
+   "scene": "ask",
+   "marks": {
+    "ask": 0.0,
+    "both": 0.32,
+    "buy": 1.68
+   },
+   "enter": "wipe"
+  },
+  {
+   "say": "*Follow* The Gold Hedge | for *one gold read,* every day.",
+   "scene": "follow",
+   "enter": "push"
+  }
+ ],
+ "notes": [
+  "h_roll | movement: the coin rocks forward, then rolls back behind the even line, spinning and settling | light: the gold coin | camera: none | sound: two stamps, rolling rattle, a clink and wobble",
+  "stack4 | movement: the gold block rises, the markup block drops on it and squashes, the bracket draws | light: the gold block | camera: none | sound: a pour, a heavy wooden thud, a marker stroke",
+  "sellback | movement: the coin slides across the counter, the offer tag slides in from the side and stops just below the value line | light: the offer tag | camera: none | sound: coin slide, a tap, a falling tone",
+  "loop | movement: an arrow goes round from buy to sell and back, the number lands in the middle, a tiny coin gets a huge tag | light: the percent slab | camera: none | sound: two long marker sweeps, a stamp, a tiny ting and a big thud",
+  "ask | movement: two speech bubbles pop up with a squash, the second one gold | light: the second bubble | camera: none | sound: two pops at different pitch, a chime",
+  "follow | movement: FOLLOW slab stamps, handle writes, seven ingots drop in turn | light: the FOLLOW slab | camera: none | sound: the shared sign-off set"
+ ],
+ "ig_caption": "gold coin premium: why you start behind\n\na one-ounce coin usually costs a few percent more than the gold inside it. when you sell back, dealers often pay a little under the gold price. together that gap can easily reach 5% or more, and small coins carry a bigger markup.\n\nbefore i buy, i'd ask the dealer for both the selling price and the buyback price.\n\ndid you check the buyback price last time?\n\nnfa, just how i read it.\n\n#gold #goldprice #goldcoins #bullion #investing",
+ "sources": [
+  "typical premiums: 4-8% on 1 oz sovereign coins, 12-20% or more on fractional coins (GoldSilver, \"Gold spot price vs premium explained\")",
+  "dealers typically pay 1-3% under spot on popular coins; round trip about 5-9% (USAGOLD, \"Gold coin premiums explained\")"
+ ],
+ "script": "You're behind the moment you buy a gold coin. You pay more than the gold inside is worth. Sell it back, and dealers often pay a little under. That round trip can easily cost five percent or more. Small coins carry an even bigger markup. Ask both prices before you buy. Follow The Gold Hedge for one gold read, every day.",
+ "module": [
+  "mods/kit.py",
+  "mods/hooks.py",
+  "mods/w01.py",
+  "mods/follow.py"
+ ]
+}
