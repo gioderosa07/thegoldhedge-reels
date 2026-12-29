@@ -634,10 +634,10 @@ def sc_sellback(pg, u, D, b, sd):
     ta = tu - .62
     if u > ta:
         q = back(clamp((u - ta) / .62), .12, .25)
-        yy = 852 + ring(u, tu, 9, 20, 8); xx = lerp(1330, 636, q)
+        yy = 852 + ring(u, tu, 9, 20, 8); xx = lerp(1330, 596, q)
         slab_word(pg, xx, yy, 'THE OFFER', fit('THE OFFER', 'serif', 700, 390, 100), pn(u, ta, ta + .15), pn(u, ta, ta + .15), sd + 5, -3, pad=28)
-    if u > tu + .12: pg.arrow((880, 748), (880, 884), 0., over(clamp((u - tu - .12) / .3), 1.2), 9, 'k', sd + 6, head=28)
-    note(pg, 496, 928, 'a little under', 80, sd + 7, a=pn(u, tu + .15, tu + .4))
+    if u > tu + .12: pg.arrow((884, 748), (884, 884), 0., over(clamp((u - tu - .12) / .3), 1.2), 9, 'k', sd + 6, head=28)
+    note(pg, 380, 966, 'a little under', 80, sd + 7, a=pn(u, tu + .15, tu + .4))
 def cue_sellback(D, b, sd):
     td = mk(b, 'dealers', .35); tu = mk(b, 'under', .85); t0 = max(.35, td - .45); ta = tu - .62
     return [(.05, X.scratch(.45, 1900, 6500, .05, 16., sd)), (.3, coin(2000, .06)), (t0, X.scratch(.8, 500, 2200, .07, 0, sd + 1)), (t0 + .82, coin(1700, .12)),
