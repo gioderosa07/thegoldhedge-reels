@@ -1,0 +1,90 @@
+{
+ "id": "2027-01-07-miners-gap",
+ "publish": "2027-01-07T21:00:00+01:00",
+ "camera": "none",
+ "beats": [
+  {
+   "say": "Gold rose *one hundred eighty-three percent.* The miners rose *seventy-six.*",
+   "scene": "h_race",
+   "marks": {
+    "miners": 3.059,
+    "seventy-six": 3.859
+   }
+  },
+  {
+   "say": "That's *two US funds,* over the five years to *August twenty eleven.*",
+   "scene": "funds",
+   "marks": {
+    "two": 0.44,
+    "five": 2.041,
+    "august": 2.841
+   },
+   "enter": "push"
+  },
+  {
+   "say": "Then gold turned. Over the next four years, the gold fund lost *forty-three percent.* The miners lost *seventy-seven.*",
+   "scene": "drop",
+   "marks": {
+    "forty-three": 4.193,
+    "miners": 5.872,
+    "seventy-seven": 6.672
+   },
+   "enter": "wipe"
+  },
+  {
+   "say": "*Less* on the way up, *more* on the way down.",
+   "scene": "updown",
+   "marks": {
+    "less": 0.0,
+    "more": 1.28
+   },
+   "enter": "push"
+  },
+  {
+   "say": "Because a miner is a *business,* with *costs* and *debt.*",
+   "scene": "weights2",
+   "marks": {
+    "business": 1.2,
+    "costs": 2.08,
+    "debt": 2.72
+   },
+   "enter": "wipe"
+  },
+  {
+   "say": "Before you buy one, *check those two* first.",
+   "scene": "check2",
+   "marks": {
+    "check": 1.12,
+    "two": 1.72
+   },
+   "enter": "push"
+  },
+  {
+   "say": "*Follow* The Gold Hedge | for *one gold read,* every day.",
+   "scene": "follow",
+   "enter": "wipe"
+  }
+ ],
+ "notes": [
+  "h_race | movement: two bars start together, gold shoots up, the miners bar stops early with a pick rocking on it | light: the gold bar | camera: none | sound: stamp, pour, chime, clank",
+  "funds | movement: two fund cards drop on the table, a five year ruler draws | light: the GLD highlight | camera: none | sound: paper, wood, ticks",
+  "drop | movement: both lines fall, the miners one keeps going | light: the gold line | camera: none | sound: falling marker strokes, two thuds",
+  "updown | movement: four arrows push up and down from one line | light: the gold arrows | camera: none | sound: marker strokes, a thud",
+  "weights2 | movement: two weights hook under a small factory, the spring stretches and bounces | light: the factory | camera: none | sound: clank and spring per weight",
+  "check2 | movement: two boxes draw, two thick ticks land | light: the ticks | camera: none | sound: marker, two pops, chime",
+  "follow | movement: FOLLOW slab stamps, handle writes, seven ingots drop in turn | light: the FOLLOW slab | camera: none | sound: the shared sign-off set"
+ ],
+ "ig_caption": "gold miners vs gold: are they the same?\n\nno. in the five years to august 2011 the gld gold fund rose 183% while the gdx miners fund rose 76%. over the next four years gld lost 43% and gdx lost 77%.\n\nminers carry costs, debt and management that metal doesn't. in other stretches they've beaten gold by a lot, so i treat them as stocks, not as gold.\n\ndo you hold miners, metal, or both?\n\nnfa, just how i read it.\n\n#gold #goldprice #goldminers #gdx #goldstocks",
+ "sources": [
+  "five years to August 2011: GLD +183%, GDX +76%; the next four years: GLD -43%, GDX -77% (etf.com, \"Massacre In Gold Miner ETFs Reaches New Climax\")",
+  "from the 2015 low GDX rose about twice as much as gold (Finimize, \"Miners might be the altcoins of the gold market\")"
+ ],
+ "script": "Gold rose one hundred eighty-three percent. The miners rose seventy-six. That's two US funds, over the five years to August twenty eleven. Then gold turned. Over the next four years, the gold fund lost forty-three percent. The miners lost seventy-seven. Less on the way up, more on the way down. Because a miner is a business, with costs and debt. Before you buy one, check those two first. Follow The Gold Hedge for one gold read, every day.",
+ "module": [
+  "mods/kit.py",
+  "mods/hooks.py",
+  "mods/w01.py",
+  "mods/w01b.py",
+  "mods/follow.py"
+ ]
+}

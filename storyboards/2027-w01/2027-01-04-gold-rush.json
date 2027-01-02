@@ -1,0 +1,99 @@
+{
+ "id": "2027-01-04-gold-rush",
+ "publish": "2027-01-04T21:00:00+01:00",
+ "camera": "none",
+ "beats": [
+  {
+   "say": "Everyone expected a *gold rush.* Gold lost *almost half* its value.",
+   "scene": "h_rush",
+   "marks": {
+    "rush": 1.68,
+    "gold2": 2.537,
+    "half": 3.577
+   }
+  },
+  {
+   "say": "For forty years, Americans couldn't freely own *gold bullion.*",
+   "scene": "bars",
+   "marks": {
+    "couldn't": 1.72
+   },
+   "enter": "push"
+  },
+  {
+   "say": "That ended on *December thirty-first, nineteen seventy-four.*",
+   "scene": "cal",
+   "marks": {
+    "december": 0.88,
+    "nineteen": 2.0
+   },
+   "enter": "wipe"
+  },
+  {
+   "say": "The day before, gold hit a *record:* a *hundred ninety-five dollars.*",
+   "scene": "peak",
+   "marks": {
+    "record": 1.653,
+    "hundred": 2.45
+   },
+   "enter": "push"
+  },
+  {
+   "say": "Then the crowd *never showed up.*",
+   "scene": "queue",
+   "marks": {
+    "crowd": 0.48,
+    "never": 0.96
+   },
+   "enter": "wipe"
+  },
+  {
+   "say": "By August nineteen seventy-six, gold was *just above a hundred.*",
+   "scene": "slide76",
+   "marks": {
+    "august": 0.235,
+    "just": 2.555,
+    "hundred": 3.195
+   },
+   "enter": "push"
+  },
+  {
+   "say": "When everyone knows a buyer is coming, ask how much is *already in the price.*",
+   "scene": "tag",
+   "marks": {
+    "buyer": 1.12,
+    "already": 3.158,
+    "price": 3.798
+   },
+   "enter": "wipe"
+  },
+  {
+   "say": "*Follow* The Gold Hedge | for *one gold read,* every day.",
+   "scene": "follow",
+   "enter": "push"
+  }
+ ],
+ "notes": [
+  "h_rush | movement: six people rush in around the ingot, then run off as it is rubbed away from the right until half is left, the line under it stamps | light: the ingot | camera: none | sound: two stamps, wooden footsteps, a long rub, a thud",
+  "bars | movement: an ingot grows, seven bars slam down one after the other out of order | light: the ingot | camera: none | sound: metal clanks",
+  "cal | movement: the 30 page tears off and falls away, 31 is under it, 1974 stamps | light: the 31 slab | camera: none | sound: paper tear, stamp",
+  "peak | movement: a black line climbs, a dot pops, the price slab lands | light: $195 | camera: none | sound: marker climb, pop, stamp, chime",
+  "queue | movement: rope posts pop up at an empty counter, the ropes sway in the wind | light: the ingot on the counter | camera: none | sound: small clanks, wind",
+  "slide76 | movement: the line slides down and lands hard | light: the $100 slab | camera: none | sound: falling marker, thud",
+  "tag | movement: a price tag swings and settles, the slab stamps on it | light: ALREADY IN? | camera: none | sound: paper, creak, stamp, chime",
+  "follow | movement: FOLLOW slab stamps, handle writes, seven ingots drop in turn | light: the FOLLOW slab | camera: none | sound: the shared sign-off set"
+ ],
+ "ig_caption": "why did gold fall after 1974?\n\non december 31, 1974 americans could freely own gold bullion again. many analysts expected a wave of buying. gold hit a record above $195 the day before, then slid to just above $100 by august 1976.\n\nthe buyers everyone was waiting for mostly stayed home. when a big buyer is common knowledge, i try to ask how much of it is already in the price.\n\nhave you ever bought something because \"everyone\" was about to?\n\nnfa, just how i read it.\n\n#gold #goldprice #goldhistory #marketpsychology #investing",
+ "sources": [
+  "record on 30 Dec 1974, the day before legalization (Mises Institute, \"Happy New Year: a toast to 50 years of legalized gold\")",
+  "expected buying wave and the August 1976 low (California Management Review, 1979, \"New Gold Rush\")"
+ ],
+ "script": "Everyone expected a gold rush. Gold lost almost half its value. For forty years, Americans couldn't freely own gold bullion. That ended on December thirty-first, nineteen seventy-four. The day before, gold hit a record: a hundred ninety-five dollars. Then the crowd never showed up. By August nineteen seventy-six, gold was just above a hundred. When everyone knows a buyer is coming, ask how much is already in the price. Follow The Gold Hedge for one gold read, every day.",
+ "module": [
+  "mods/kit.py",
+  "mods/hooks.py",
+  "mods/w01.py",
+  "mods/w01b.py",
+  "mods/follow.py"
+ ]
+}

@@ -1,0 +1,89 @@
+{
+ "id": "2027-01-06-britain-sold",
+ "publish": "2027-01-06T21:00:00+01:00",
+ "camera": "none",
+ "beats": [
+  {
+   "say": "Britain sold about *half its gold.* And it *told everyone* first.",
+   "scene": "h_pile",
+   "marks": {
+    "told": 2.668
+   }
+  },
+  {
+   "say": "The plan was *announced* on *May seventh, nineteen ninety-nine.*",
+   "scene": "announce",
+   "marks": {
+    "announced": 0.571,
+    "may": 1.211
+   },
+   "enter": "push"
+  },
+  {
+   "say": "By the first auction, two months later, gold had already dropped about *ten percent.*",
+   "scene": "presale",
+   "marks": {
+    "auction": 0.553,
+    "dropped": 3.083,
+    "ten": 3.803
+   },
+   "enter": "wipe"
+  },
+  {
+   "say": "Then in September, European central banks agreed to *limit their sales.*",
+   "scene": "cap400",
+   "marks": {
+    "agreed": 2.632,
+    "limit": 3.112
+   },
+   "enter": "push"
+  },
+  {
+   "say": "In two weeks, gold jumped about *a quarter.*",
+   "scene": "jump99",
+   "marks": {
+    "jumped": 1.308,
+    "quarter": 1.948
+   },
+   "enter": "wipe"
+  },
+  {
+   "say": "With big sellers, *the announcement* can move gold before *a single bar* is sold.",
+   "scene": "unsold",
+   "marks": {
+    "announcement": 1.478,
+    "move": 1.998,
+    "single": 3.198
+   },
+   "enter": "push"
+  },
+  {
+   "say": "*Follow* The Gold Hedge | for *one gold read,* every day.",
+   "scene": "follow",
+   "enter": "wipe"
+  }
+ ],
+ "notes": [
+  "h_pile | movement: three of six ingots slide out of the pyramid and leave dashed outlines | light: the ingots left | camera: none | sound: two stamps, metal slides",
+  "announce | movement: a big megaphone kicks back, the date stamps | light: the date slab | camera: none | sound: clank, stamp",
+  "presale | movement: the line falls to the dashed auction date | light: the 10% slab | camera: none | sound: falling marker, gavel, thud",
+  "cap400 | movement: ingots stack up, a heavy bar drops on top and stops them | light: THE LIMIT bar | camera: none | sound: clanks, a deep thud",
+  "jump99 | movement: a flat line, then it shoots up | light: the 25% slab | camera: none | sound: rising marker, pop, chime",
+  "unsold | movement: the megaphone speaks, the price falls, the ingot sits still with a swinging tag | light: the ingot | camera: none | sound: clank, falling marker, tick, chime",
+  "follow | movement: FOLLOW slab stamps, handle writes, seven ingots drop in turn | light: the FOLLOW slab | camera: none | sound: the shared sign-off set"
+ ],
+ "ig_caption": "why did the uk sell its gold in 1999?\n\nthe government wanted to spread its reserves, and announced the sales in advance. gold was $282 that day and about 10% lower by the first auction. the uk sold around 395 tonnes at an average of $275.\n\nin september 1999 european central banks agreed to cap their sales, and gold went from about $260 to $325 or more in weeks.\n\nwhat i take from it: read the announcement, not just the sale.\n\nhad you heard of the \"brown bottom\"?\n\nnfa, just how i read it.\n\n#gold #goldprice #centralbanks #goldreserves #goldhistory",
+ "sources": [
+  "$282.40 on 7 May 1999, 17 auctions, 395 t, average about $275, about 10% lower by the 6 July auction, rebound after the Washington Agreement (Wikipedia, \"1999-2002 sale of United Kingdom gold reserves\")",
+  "October 1999 high of $325.50 (LBMA Alchemist 18, \"Gold rollercoaster\")",
+  "Washington Agreement on Gold, 26 Sep 1999: about 400 tonnes a year for five years"
+ ],
+ "script": "Britain sold about half its gold. And it told everyone first. The plan was announced on May seventh, nineteen ninety-nine. By the first auction, two months later, gold had already dropped about ten percent. Then in September, European central banks agreed to limit their sales. In two weeks, gold jumped about a quarter. With big sellers, the announcement can move gold before a single bar is sold. Follow The Gold Hedge for one gold read, every day.",
+ "module": [
+  "mods/kit.py",
+  "mods/hooks.py",
+  "mods/w01.py",
+  "mods/w01b.py",
+  "mods/follow.py"
+ ]
+}

@@ -1,0 +1,79 @@
+{
+ "id": "2027-01-05-seventeen-hikes",
+ "publish": "2027-01-05T21:00:00+01:00",
+ "camera": "none",
+ "beats": [
+  {
+   "say": "The Fed raised rates *seventeen times* in a row. Gold rose *almost fifty percent.*",
+   "scene": "h_17",
+   "marks": {
+    "gold": 3.408,
+    "fifty": 4.608
+   }
+  },
+  {
+   "say": "That was June *two thousand four* to June *two thousand six.*",
+   "scene": "from_to",
+   "marks": {
+    "four": 1.177,
+    "six": 2.697
+   },
+   "enter": "push"
+  },
+  {
+   "say": "Higher rates are supposed to hurt gold, because gold pays *no interest.*",
+   "scene": "nointerest",
+   "marks": {
+    "hurt": 1.24,
+    "pays": 2.6,
+    "no": 2.92
+   },
+   "enter": "wipe"
+  },
+  {
+   "say": "But those hikes came in *small steps,* and the Fed *signaled them* in advance.",
+   "scene": "signal",
+   "marks": {
+    "small": 1.274,
+    "signaled": 2.794
+   },
+   "enter": "push"
+  },
+  {
+   "say": "So don't just ask if the Fed is hiking. Ask if it's hiking *more than people expected.*",
+   "scene": "surprise",
+   "marks": {
+    "ask2": 2.341,
+    "more": 3.358,
+    "expected": 4.398
+   },
+   "enter": "wipe"
+  },
+  {
+   "say": "*Follow* The Gold Hedge | for *one gold read,* every day.",
+   "scene": "follow",
+   "enter": "push"
+  }
+ ],
+ "notes": [
+  "h_17 | movement: an ingot hops up seventeen steps drawn one by one | light: the ingot | camera: none | sound: two stamps, seventeen wooden steps rising in pitch",
+  "from_to | movement: a small hatched bar, then a tall one fills | light: the 5.25% bar | camera: none | sound: marker, pour, stamps",
+  "nointerest | movement: banknotes stack on the savings side, the gold side stays at 0% | light: the ingot | camera: none | sound: paper notes, a stamp",
+  "signal | movement: five even steps, a megaphone kicks back as it speaks | light: the slab it says | camera: none | sound: wooden steps, a clank",
+  "surprise | movement: a bar fills to the dashed expected line, then a block pushes above it | light: the part above the line | camera: none | sound: marker, pour, pop, chime",
+  "follow | movement: FOLLOW slab stamps, handle writes, seven ingots drop in turn | light: the FOLLOW slab | camera: none | sound: the shared sign-off set"
+ ],
+ "ig_caption": "does gold fall when the fed raises rates?\n\nnot always. from june 2004 to june 2006 the fed went from 1% to 5.25% in 17 straight hikes, and gold gained almost 50%.\n\nit isn't a rule the other way either: one study of 11 hiking cycles since 1971 found gold rose in 6 and fell in 5. so i look at the surprise, not just the hike.\n\ndid you think rate hikes always hurt gold?\n\nnfa, just how i read it.\n\n#gold #goldprice #federalreserve #interestrates #ratehikes",
+ "sources": [
+  "gold +48.9% in the 2004-2006 cycle (Fortune, 4 Dec 2026)",
+  "gold +49.6%, 17 hikes, 11 cycles since 1971 (Zeal LLC, \"Gold in Fed-Rate-Hike Cycles\")"
+ ],
+ "script": "The Fed raised rates seventeen times in a row. Gold rose almost fifty percent. That was June two thousand four to June two thousand six. Higher rates are supposed to hurt gold, because gold pays no interest. But those hikes came in small steps, and the Fed signaled them in advance. So don't just ask if the Fed is hiking. Ask if it's hiking more than people expected. Follow The Gold Hedge for one gold read, every day.",
+ "module": [
+  "mods/kit.py",
+  "mods/hooks.py",
+  "mods/w01.py",
+  "mods/w01b.py",
+  "mods/follow.py"
+ ]
+}
